@@ -21,7 +21,7 @@ window.CAU_HINH = {
   // formId là đoạn sau /forms/d/e/ ; mỗi cột là "entry.xxxxx" của câu hỏi tương ứng.
   // Còn trống thì trang vẫn giao sổ, nhưng thông tin chỉ đến khi khách tự nhắn Zalo.
   formSo: {
-    formId: "",
-    cot: { ten: "", sdt: "", khuVuc: "", soPhong: "", dangDung: "", yDinhBan: "" }
+    formId: "1FAIpQLSf4Frs8HMr-OYOXD6P0ZuwmZUZq6mgmgp0w5UeyNa2G-3e7qw",
+    cot: { ten: "entry.1586939944", sdt: "entry.1913914210", khuVuc: "entry.1343482710", soPhong: "entry.2121560787", dangDung: "entry.221969630", yDinhBan: "entry.616856493" }
   }
 };
