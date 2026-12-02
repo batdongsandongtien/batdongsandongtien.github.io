@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Giới thiệu | Minh Trí Group</title>
-<meta name="description" content="Minh Trí Group: môi giới, cho thuê, quản lý vận hành, tư vấn pháp lý, thiết kế thi công và hỗ trợ vay cho bất động sản dòng tiền tại Hà Nội và Đà Nẵng.">
+<meta name="description" content="Minh Trí Group: môi giới, cho thuê, quản lý vận hành, tư vấn pháp lý, thiết kế thi công và hỗ trợ vay cho bất động sản dòng tiền tại Hà Nội.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&display=swap" rel="stylesheet">
@@ -72,9 +72,10 @@
 .strip span{padding:0 22px}
 
 /* Lưới ảnh sát nhau */
-.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start;padding:72px 0 120px}
 .pics img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--surface-2)}
-@media (max-width:760px){.pics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pics img:nth-child(even){margin-top:72px}
+@media (max-width:760px){.pics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:44px 0 72px}.pics img:nth-child(even){margin-top:40px}}
 
 /* Khối cát căn giữa */
 .promo{background:var(--surface-2);text-align:center;padding:96px 0}
@@ -117,7 +118,7 @@
 
 <main class="gt">
 <section class="g-hero"><div class="wrap">
-  <span class="side l">Hà Nội · Đà Nẵng</span>
+  <span class="side l">Hà Nội</span>
   <span class="side r">Bất động sản dòng tiền</span>
   <div class="txt">
     <div class="eb">Giới thiệu</div>
@@ -152,14 +153,14 @@
   </div>
 </div></section>
 
-<div class="strip" aria-hidden="true"><span>Môi giới</span>·<span>Cho thuê</span>·<span>Vận hành</span>·<span>Pháp lý</span>·<span>Thiết kế thi công</span>·<span>Vay vốn</span>·<span>Hà Nội</span>·<span>Đà Nẵng</span></div>
+<div class="strip" aria-hidden="true"><span>Môi giới</span>·<span>Cho thuê</span>·<span>Vận hành</span>·<span>Pháp lý</span>·<span>Thiết kế thi công</span>·<span>Vay vốn</span>·<span>Hà Nội</span></div>
 
-<div class="pics">
+<div class="wrap"><div class="pics">
   <img src="assets/img/gioi-thieu/toa-2.jpg" alt="Tòa nhà căn hộ dịch vụ mặt kính" loading="lazy">
   <img src="assets/img/gioi-thieu/toa-3.jpg" alt="Tòa nhà ban công cong, nhiều cây xanh" loading="lazy">
   <img src="assets/img/gioi-thieu/toa-4.jpg" alt="Tòa nhà mặt phố có cây xanh trên ban công" loading="lazy">
   <img src="assets/img/gioi-thieu/toa-1.jpg" alt="Mặt tiền tòa nhà bê tông" loading="lazy">
-</div>
+</div></div>
 
 <section class="promo"><div class="wrap">
   <h2>Sổ quản lý tòa nhà miễn phí</h2>
