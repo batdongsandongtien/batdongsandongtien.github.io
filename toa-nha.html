@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chi tiết tòa nhà | Minh Trí Group</title>
-<meta name="description" content="Thông số, doanh thu thuê và lợi suất của tòa nhà dòng tiền tại Hà Nội.">
+<meta name="description" content="Thông số, doanh thu thuê và lợi suất của tòa nhà dòng tiền.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -13,14 +13,14 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="./" data-brand>Minh Trí Group</a>
-  <nav class="nav"><a href="gioi-thieu.html">Giới thiệu</a><a href="./" aria-current="page">Bảng hàng</a><a href="tinh-dong-tien.html">Tính dòng tiền</a><a href="so-quan-ly.html">Sổ quản lý<span class="dt"> tòa nhà</span></a><a href="#lien-he">Liên hệ</a></nav>
+  <nav class="nav"><a href="./">Giới thiệu</a><a href="bang-hang.html" aria-current="page">Bảng hàng</a><a href="tinh-dong-tien.html">Tính dòng tiền</a><a href="so-quan-ly.html">Sổ quản lý<span class="dt"> tòa nhà</span></a><a href="#lien-he">Liên hệ</a></nav>
   <a class="call" data-tel href="#">☎ <span data-so></span></a>
 </div></header>
 
 <main class="wrap" id="main"><div class="state">Đang tải…</div></main>
 
 <footer class="foot" id="lien-he"><div class="wrap">
-  <div><b data-brand>Minh Trí Group</b><div data-slogan></div><div style="margin-top:10px">Chuyên viên: <span data-lien-he></span></div><div><a data-zalo href="#">Nhắn Zalo</a> · <a data-tel href="#">Gọi ngay</a></div><div style="margin-top:10px"><a href="so-quan-ly.html">Sổ quản lý tòa nhà miễn phí cho chủ tòa →</a></div></div>
+  <div><b data-brand>Minh Trí Group</b><div data-slogan></div><div style="margin-top:10px">Founder <span data-lien-he></span></div><div><a data-zalo href="#">Nhắn Zalo</a> · <a data-tel href="#">Gọi ngay</a></div><div style="margin-top:10px"><a href="so-quan-ly.html">Sổ quản lý tòa nhà miễn phí cho chủ tòa →</a></div></div>
   <div><small>Thông tin do chủ nhà cung cấp; doanh thu và lợi suất là số hiện tại để tham khảo, không phải cam kết lợi nhuận. Anh chị nên kiểm tra hồ sơ pháp lý, hợp đồng thuê và dòng tiền thực tế trước khi đặt cọc.</small><small>© <span data-nam></span> <span data-brand>Minh Trí Group</span></small></div>
 </div></footer>
 <div class="fab"><a class="t" data-tel href="#">Gọi</a><a class="z" data-zalo href="#">Zalo</a></div>
@@ -35,7 +35,7 @@
   let ds = [], demo = false;
   try { ({ ds, demo } = await taiBangHang()); } catch (e) { main.innerHTML = '<div class="state">Chưa tải được thông tin. Vui lòng thử lại sau.</div>'; return; }
   const s = ds.find(x => x.ma === ma);
-  const back = "./" + (demo ? "?demo" : "");
+  const back = "bang-hang.html" + (demo ? "?demo" : "");
   if (!s) { main.innerHTML = `<div class="state">Không tìm thấy tòa này, có thể đã bán hoặc ngừng chào. <a href="${back}">Xem bảng hàng</a></div>`; return; }
 
   document.title = `${s.loai || "Tòa nhà"} ${viTri(s)} | ${CAU_HINH.thuongHieu}`;
@@ -53,13 +53,13 @@
   const msg = encodeURIComponent(`Chào ${CAU_HINH.chuyenVien}, tôi quan tâm tòa ${s.ma} (${viTri(s)}).`);
 
   main.innerHTML = `
-    <div class="crumb"><a href="${back}">Bảng hàng</a> / ${esc(s.khuVuc || "Hà Nội")} / ${esc(s.ma)}</div>
+    <div class="crumb"><a href="${back}">Bảng hàng</a> / ${s.khuVuc ? esc(s.khuVuc) + " / " : ""}${esc(s.ma)}</div>
     ${demo ? '<div class="demo-note"><b>Dữ liệu minh họa</b> – không phải sản phẩm thật.</div>' : ""}
     <div class="d-head">
       <div class="d-photo"><div class="ph" style="position:absolute;inset:0"><div class="noimg">${esc(s.loai || "Tòa nhà")}</div></div>${ph}<span class="badge">${esc(nhanTrangThai(s))}</span></div>
       <div>
         <div class="meta">${esc(s.ma)} · ${esc(s.loai)}</div>
-        <h1 class="d-title">${esc(viTri(s) || "Hà Nội")}</h1>
+        <h1 class="d-title">${esc(viTri(s) || s.ma)}</h1>
         <div class="meta">${[s.phong && s.phong + " phòng", isFinite(s.dtDatSo) && fmt(s.dtDatSo, 1) + " m² đất", s.tang && s.tang + " tầng"].filter(Boolean).join(" · ")}</div>
         <div class="d-price num">${isFinite(s.giaSo) ? fmt(s.giaSo, 1) + " tỷ" : "Giá: liên hệ"}</div>
         ${isFinite(s.loiSuatSo) ? `<div class="yield num">Lợi suất gộp ${pct(s.loiSuatSo)}/năm</div>` : ""}

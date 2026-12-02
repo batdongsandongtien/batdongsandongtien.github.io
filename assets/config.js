@@ -3,7 +3,7 @@
    ========================================================= */
 window.CAU_HINH = {
   thuongHieu: "Minh Trí Group",
-  khauHieu: "Tòa nhà dòng tiền tại Hà Nội",
+  khauHieu: "Bất động sản dòng tiền",
   chuyenVien: "Khôi Trần",
   dienThoai: "0393222964",
   zalo: "0393222964",
