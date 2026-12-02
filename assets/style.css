@@ -38,7 +38,7 @@ img{max-width:100%;display:block}
 .nav{display:flex;gap:22px;font-size:14px}
 .nav a{text-decoration:none;color:var(--ink-2)}
 .nav a:hover,.nav a[aria-current]{color:var(--ink)}
-.call{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--ink);padding:7px 14px;border-radius:var(--r);white-space:nowrap}
+.call{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:7px 14px;border-radius:var(--r);white-space:nowrap}
 @media (max-width:760px){
   .call span{display:none}
   /* Điện thoại: menu thành hàng thứ hai, luôn thấy, vuốt ngang nếu thiếu chỗ */
