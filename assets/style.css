@@ -134,7 +134,7 @@ h2.sec{font-family:var(--serif);font-weight:400;font-size:26px;margin:44px 0 16p
 .foot .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .foot b{color:#f1efeb;font-family:var(--serif);font-weight:400;font-size:18px}
 .foot a{color:#f1efeb}
-.foot small{display:block;margin-top:14px;color:#8c877f;line-height:1.5}
+.foot small{display:block;margin-top:14px;color:#8c877f;line-height:1.5;font-size:12px}
 @media (max-width:760px){.foot .wrap{grid-template-columns:1fr}}
 
 /* Nút Zalo nổi trên điện thoại */
@@ -142,4 +142,16 @@ h2.sec{font-family:var(--serif);font-weight:400;font-size:26px;margin:44px 0 16p
 .fab a{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .fab .z{background:var(--accent);color:#fff}
 .fab .t{background:var(--dark);color:#fff}
-@media (max-width:760px){.fab{display:flex}}
+.tbl-hint{display:none;font-size:12.5px;color:var(--muted);margin:-8px 0 10px}
+@media (max-width:760px){
+  .fab{display:flex}
+  /* Chừa chỗ cho nút Gọi/Zalo nổi, không che chữ cuối trang */
+  .foot{padding-bottom:96px}
+  .foot a{display:inline-block;padding:6px 0}
+  /* Số liệu đầu trang gọn hơn */
+  .stat{padding:14px 12px}
+  .stat span{display:block;font-size:12.5px;line-height:1.4;margin-top:2px}
+  /* Nút trong trang tòa: full ngang, dễ bấm */
+  .btns.full .btn{flex:1 1 100%}
+  .tbl-hint{display:block}
+}
