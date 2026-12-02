@@ -155,12 +155,17 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .sitebar nav{display:flex;gap:18px;font-size:14px}
 .sitebar nav a{color:var(--muted)}
 .sitebar .lg,.sitebar nav a{white-space:nowrap}
-@media (max-width:480px){.sitebar nav a.xs{display:none}}
+@media (max-width:560px){
+  .sitebar .in{flex-wrap:wrap;height:auto;padding-top:10px;row-gap:2px}
+  .sitebar nav{width:100%;gap:22px;overflow-x:auto;scrollbar-width:none}
+  .sitebar nav a{padding:10px 0 9px;border-bottom:2px solid transparent}
+  .sitebar nav a.on{border-bottom-color:var(--ink);font-weight:600}
+}
 .prefill{background:var(--gold-soft);border-radius:4px;padding:10px 12px;font-size:13px;margin:-4px 0 14px}
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="in"><a class="lg" href="./" id="siteBrand">Minh Trí Group</a><nav><a href="./">Bảng hàng</a><a href="tinh-dong-tien.html" style="color:var(--ink)">Tính dòng tiền</a><a class="xs" href="so-quan-ly.html">Sổ quản lý</a></nav></div></div>
+<div class="sitebar"><div class="in"><a class="lg" href="./" id="siteBrand">Minh Trí Group</a><nav><a href="./">Bảng hàng</a><a class="on" href="tinh-dong-tien.html" style="color:var(--ink)">Tính dòng tiền</a><a href="so-quan-ly.html">Sổ quản lý tòa nhà</a></nav></div></div>
 <div class="wrap">
 <div class="sheet">
 
