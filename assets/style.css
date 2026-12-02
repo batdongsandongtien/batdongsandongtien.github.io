@@ -1,27 +1,27 @@
-/* Minh Trí Group – gam màu theo mẫu Wix "EIF": nền kem, chữ đen ấm, khối cát, khối xám xanh.
-   Font: tiêu đề Forum, chữ thường Helvetica mảnh; riêng chữ số giữ font cũ (Noto Serif / Be Vietnam Pro). */
+/* Minh Trí Group – nền ngà ấm, chữ gần đen, khối than; một màu nhấn đỏ #E8302A chỉ cho nút hành động và dấu chấm cuối tiêu đề.
+   Font: tiêu đề Bodoni Moda, còn lại Be Vietnam Pro; riêng chữ số giữ font cũ (Noto Serif / Be Vietnam Pro). */
 @font-face{font-family:"So Serif";src:url(fonts/so-serif-400.woff2) format("woff2");font-weight:100 900;unicode-range:U+0025,U+002B-002F,U+0030-0039,U+2212}
 @font-face{font-family:"So Sans";src:url(fonts/so-sans-300.woff2) format("woff2");font-weight:300;unicode-range:U+0025,U+002B-002F,U+0030-0039,U+2212}
 @font-face{font-family:"So Sans";src:url(fonts/so-sans-400.woff2) format("woff2");font-weight:400;unicode-range:U+0025,U+002B-002F,U+0030-0039,U+2212}
 @font-face{font-family:"So Sans";src:url(fonts/so-sans-500.woff2) format("woff2");font-weight:500;unicode-range:U+0025,U+002B-002F,U+0030-0039,U+2212}
 @font-face{font-family:"So Sans";src:url(fonts/so-sans-600.woff2) format("woff2");font-weight:600 900;unicode-range:U+0025,U+002B-002F,U+0030-0039,U+2212}
 :root{
-  --bg:#fcfdf5; --surface:#ffffff; --surface-2:#ede4dc; --ink:#1d1d1b; --ink-2:#4b4a45; --muted:#85837c;
-  --line:#e0dbd0; --dark:#48546a; --dark-2:#3b4558; --accent:#48546a; --accent-ink:#ffffff;
-  --on-dark:#fcfdf5; --on-dark-2:#dde2ea; --on-dark-3:#b9c1ce; --dark-line:rgba(252,253,245,.2);
+  --bg:#f3f0eb; --surface:#faf8f4; --surface-2:#e9e4dc; --ink:#1a1a18; --ink-2:#45433f; --muted:#6b6862;
+  --line:#ddd8cf; --dark:#3f3c3a; --dark-2:#33302e; --accent:#e8302a; --accent-ink:#ffffff;
+  --on-dark:#f3f0eb; --on-dark-2:#dcd7cf; --on-dark-3:#b3ada4; --dark-line:rgba(243,240,235,.18);
   --ok:#2f6b4a; --ok-bg:#e4eee7;
-  --serif:"So Serif","Forum","Times New Roman",serif; --sans:"So Sans","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  --serif:"So Serif","Bodoni Moda","Times New Roman",serif; --sans:"So Sans","Be Vietnam Pro","Helvetica Neue",Arial,system-ui,sans-serif;
   --r:2px; --wrap:1180px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#181816; --surface:#21201e; --surface-2:#2b2926; --ink:#f1efe8; --ink-2:#c9c5bc; --muted:#8f8b83;
-    --line:#35332f; --dark:#2c3442; --dark-2:#232a36; --accent:#5d6b85; --ok:#7cc49a; --ok-bg:#1d2b23;
+    --line:#35332f; --dark:#2a2827; --dark-2:#222120; --accent:#ec4a3f; --ok:#7cc49a; --ok-bg:#1d2b23;
   }
 }
 :root[data-theme="dark"]{
   --bg:#181816; --surface:#21201e; --surface-2:#2b2926; --ink:#f1efe8; --ink-2:#c9c5bc; --muted:#8f8b83;
-  --line:#35332f; --dark:#2c3442; --dark-2:#232a36; --accent:#5d6b85; --ok:#7cc49a; --ok-bg:#1d2b23;
+  --line:#35332f; --dark:#2a2827; --dark-2:#222120; --accent:#ec4a3f; --ok:#7cc49a; --ok-bg:#1d2b23;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -54,8 +54,8 @@ img{max-width:100%;display:block}
 
 /* Đầu trang */
 .hero{background:var(--dark);color:var(--on-dark);padding:56px 0 44px}
-.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-3)}
-.hero h1{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance;font-size:clamp(30px,5.2vw,54px);line-height:1.12;margin:12px 0 14px;max-width:780px}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark-3)}
+.hero h1{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;text-wrap:balance;font-size:clamp(30px,5.2vw,54px);line-height:1.12;margin:12px 0 14px;max-width:780px}
 .hero p{margin:0;color:var(--on-dark-2);max-width:620px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--dark-line);margin-top:36px;border:1px solid var(--dark-line)}
 .stat{background:var(--dark);padding:16px 18px}
@@ -98,7 +98,7 @@ img{max-width:100%;display:block}
 /* Dải kêu gọi */
 .band{background:var(--surface-2);padding:56px 0}
 .band .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
-.band h2{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(24px,3.6vw,34px);margin:0 0 10px;line-height:1.2}
+.band h2{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;font-size:clamp(24px,3.6vw,34px);margin:0 0 10px;line-height:1.2}
 .band p{margin:0;color:var(--ink-2)}
 @media (max-width:760px){.band .wrap{grid-template-columns:1fr}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--r);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink)}
@@ -113,7 +113,7 @@ table.tbl{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
 .tbl td.r,.tbl th.r{text-align:right}
 .tbl tr:last-child td{border-bottom:0}
 .tbl a{text-decoration:none;font-weight:600}
-h2.sec{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.01em;font-size:26px;margin:44px 0 16px}
+h2.sec{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;font-size:26px;margin:44px 0 16px}
 
 /* Trang chi tiết */
 .crumb{font-size:13px;color:var(--muted);padding:18px 0 6px}
@@ -150,6 +150,7 @@ h2.sec{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-
 .fab{position:fixed;right:16px;bottom:16px;z-index:30;display:none;gap:8px}
 .fab a{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .fab .z{background:var(--accent);color:#fff}
+.dot{color:var(--accent)}
 .fab .t{background:var(--ink);color:var(--bg)}
 .tbl-hint{display:none;font-size:12.5px;color:var(--muted);margin:-8px 0 10px}
 @media (max-width:760px){

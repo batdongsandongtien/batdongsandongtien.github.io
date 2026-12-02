@@ -7,13 +7,13 @@
 <meta name="description" content="Thông số, doanh thu thuê và lợi suất của tòa nhà dòng tiền tại Hà Nội.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Forum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="./" data-brand>Minh Trí Group</a>
-  <nav class="nav"><a href="./" aria-current="page">Bảng hàng</a><a href="tinh-dong-tien.html">Tính dòng tiền</a><a href="so-quan-ly.html">Sổ quản lý<span class="dt"> tòa nhà</span></a><a href="gioi-thieu.html">Giới thiệu</a><a href="#lien-he">Liên hệ</a></nav>
+  <nav class="nav"><a href="gioi-thieu.html">Giới thiệu</a><a href="./" aria-current="page">Bảng hàng</a><a href="tinh-dong-tien.html">Tính dòng tiền</a><a href="so-quan-ly.html">Sổ quản lý<span class="dt"> tòa nhà</span></a><a href="#lien-he">Liên hệ</a></nav>
   <a class="call" data-tel href="#">☎ <span data-lien-he></span></a>
 </div></header>
 
@@ -70,11 +70,11 @@
         <p class="note">Địa chỉ cụ thể, sổ và hợp đồng thuê gửi khi anh chị liên hệ. Lời nhắn gợi ý: “${esc(decodeURIComponent(msg))}”</p>
       </div>
     </div>
-    ${flows.length ? `<h2 class="sec">Dòng tiền</h2><div class="flows">${flows.map(([k, v, y, n]) => `<div class="flow"><div class="k">${k}</div><b class="num">${fmt(v, 1)} tr/tháng</b><div class="yield num">${pct(y)}/năm</div><div class="note">${n}</div></div>`).join("")}</div>
+    ${flows.length ? `<h2 class="sec">Dòng tiền<span class="dot">.</span></h2><div class="flows">${flows.map(([k, v, y, n]) => `<div class="flow"><div class="k">${k}</div><b class="num">${fmt(v, 1)} tr/tháng</b><div class="yield num">${pct(y)}/năm</div><div class="note">${n}</div></div>`).join("")}</div>
       <p class="note">Lợi suất gộp = doanh thu 12 tháng / giá bán. Muốn xem lợi suất ròng sau chi phí, thuế và khoản vay, dùng nút “Tự tính dòng tiền tòa này”.</p>` : ""}
-    <h2 class="sec">Thông số</h2>
+    <h2 class="sec">Thông số<span class="dot">.</span></h2>
     <div class="kv">${rows.map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join("")}</div>
-    ${s.moTa ? `<h2 class="sec">Tổng quan</h2><div class="prose">${esc(s.moTa)}</div>` : ""}
+    ${s.moTa ? `<h2 class="sec">Tổng quan<span class="dot">.</span></h2><div class="prose">${esc(s.moTa)}</div>` : ""}
   `;
   giaoDienChung();
 })();

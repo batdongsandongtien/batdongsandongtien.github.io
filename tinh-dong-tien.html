@@ -7,27 +7,27 @@
 <meta name="description" content="Tự đánh giá lợi suất và dòng tiền tòa nhà cho thuê trong 2 phút.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Forum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
    CẤU HÌNH NHANH: sửa thông tin liên hệ ở cuối file (const LIEN_HE)
    ========================================================= */
 :root{
-  --navy:#48546a; --navy-2:#3b4558; --gold:#48546a; --gold-soft:#ede4dc;
-  --bg:#fcfdf5; --card:#ffffff; --ink:#1d1d1b; --muted:#85837c; --line:#e0dbd0;
+  --navy:#3f3c3a; --navy-2:#33302e; --gold:#3f3c3a; --gold-soft:#e9e4dc; --red:#e8302a;
+  --bg:#f3f0eb; --card:#faf8f4; --ink:#1a1a18; --muted:#6b6862; --line:#ddd8cf;
   --good:#2f6b4a; --good-bg:#e4eee7; --warn:#9a5d12; --warn-bg:#f6ead8; --bad:#a8322a; --bad-bg:#f6e1de;
-  --input:#fcfdf5;
+  --input:#ffffff;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --navy:#2c3442; --navy-2:#232a36; --gold:#8d9bb5;
+    --navy:#2a2827; --navy-2:#222120; --gold:#b3ada4; --red:#ec4a3f;
     --bg:#181816; --card:#21201e; --ink:#f1efe8; --muted:#8f8b83; --line:#35332f;
     --gold-soft:#2b2926; --input:#2b2926;
     --good-bg:#16352a; --warn-bg:#3a2c16; --bad-bg:#3d1e1c; --good:#5fd08f; --warn:#f0b35a; --bad:#ff8a80;
   }
 }
 :root[data-theme="dark"]{
-  --navy:#2c3442; --navy-2:#232a36; --gold:#8d9bb5;
+  --navy:#2a2827; --navy-2:#222120; --gold:#b3ada4; --red:#ec4a3f;
   --bg:#181816; --card:#21201e; --ink:#f1efe8; --muted:#8f8b83; --line:#35332f;
   --gold-soft:#2b2926; --input:#2b2926;
   --good-bg:#16352a; --warn-bg:#3a2c16; --bad-bg:#3d1e1c; --good:#5fd08f; --warn:#f0b35a; --bad:#ff8a80;
@@ -40,7 +40,7 @@
 @font-face{font-family:"So Sans";src:url(assets/fonts/so-sans-600.woff2) format("woff2");font-weight:600 900;unicode-range:U+0025,U+002B-002F,U+0030-0039,U+2212}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"So Sans","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-weight:300;font-size:15px;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"So Sans","Be Vietnam Pro","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-weight:300;font-size:15px;line-height:1.5}
 .wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
 .sheet{background:var(--card);border-radius:4px;border:1px solid var(--line);overflow:hidden}
 
@@ -48,13 +48,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"So Sans","Helve
 .head{background:var(--navy);color:#fff;padding:26px 24px 22px;position:relative}
 .brand{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;opacity:.9}
 .brand b{color:#dde2ea;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
-.head h1{margin:14px 0 6px;font-family:"So Serif","Forum",serif;text-transform:uppercase;text-wrap:balance;font-size:clamp(24px,4.6vw,34px);line-height:1.2;font-weight:400;letter-spacing:.01em}
+.head h1{margin:14px 0 6px;font-family:"So Serif","Bodoni Moda",serif;text-wrap:balance;font-size:clamp(24px,4.6vw,34px);line-height:1.2;font-weight:400;letter-spacing:.01em}
 .head p{margin:0;opacity:.85;max-width:560px}
 .stamp{display:inline-block;margin-top:14px;border:1px solid rgba(252,253,245,.4);color:#dde2ea;border-radius:2px;padding:3px 12px;font-size:12px;font-weight:600;letter-spacing:.04em}
 
 /* Section */
 .sec{padding:22px 24px;border-top:1px solid var(--line)}
-.sec h2{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-family:"So Serif","Forum",serif;font-size:20px;font-weight:400;text-transform:uppercase;letter-spacing:.01em;color:var(--ink)}
+.sec h2{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;font-family:"So Serif","Bodoni Moda",serif;font-size:20px;font-weight:400;letter-spacing:-.005em;color:var(--ink)}
 .num{flex:none;min-width:26px;color:var(--muted);font-family:"So Serif",serif;font-size:15px;font-weight:400}
 .num::before{content:"0"}
 .hint{font-size:12.5px;color:var(--muted);margin:-8px 0 14px}
@@ -121,7 +121,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .cta input,.cta select{background:#fff;color:#1d1d1b;border-color:transparent}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .btn{flex:1 1 200px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:2px;border:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;padding:0 16px}
-.btn.gold{background:#fcfdf5;color:#1d1d1b}
+.btn.gold{background:var(--red);color:#fff}
 .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
 .btn:hover{filter:brightness(1.06)}
 .note{font-size:12px;color:#dde2ea;margin-top:12px}
@@ -157,7 +157,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .sitebar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .sitebar .in{max-width:860px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sitebar a{text-decoration:none;color:var(--ink)}
-.sitebar .lg{font-family:"Forum",serif;font-size:20px}
+.sitebar .lg{font-family:"Bodoni Moda",serif;font-size:20px}
 .sitebar nav{display:flex;gap:18px;font-size:14px}
 .sitebar nav a{color:var(--muted)}
 .sitebar .lg,.sitebar nav a{white-space:nowrap}
@@ -173,7 +173,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 </style>
 </head>
 <body>
-<div class="sitebar"><div class="in"><a class="lg" href="./" id="siteBrand">Minh Trí Group</a><nav><a href="./">Bảng hàng</a><a class="on" href="tinh-dong-tien.html" style="color:var(--ink)">Tính dòng tiền</a><a href="so-quan-ly.html">Sổ quản lý<span class="dt"> tòa nhà</span></a><a href="gioi-thieu.html">Giới thiệu</a></nav></div></div>
+<div class="sitebar"><div class="in"><a class="lg" href="./" id="siteBrand">Minh Trí Group</a><nav><a href="gioi-thieu.html">Giới thiệu</a><a href="./">Bảng hàng</a><a class="on" href="tinh-dong-tien.html" style="color:var(--ink)">Tính dòng tiền</a><a href="so-quan-ly.html">Sổ quản lý<span class="dt"> tòa nhà</span></a></nav></div></div>
 <div class="wrap">
 <div class="sheet">
 
