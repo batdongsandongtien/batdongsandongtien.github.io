@@ -13,7 +13,7 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="./" data-brand>Minh Trí Group</a>
-  <nav class="nav"><a href="./">Bảng hàng</a><a href="tinh-dong-tien.html">Tính dòng tiền</a><a href="so-quan-ly.html">Sổ quản lý tòa nhà</a><a href="#lien-he">Liên hệ</a></nav>
+  <nav class="nav"><a href="./" aria-current="page">Bảng hàng</a><a href="tinh-dong-tien.html">Tính dòng tiền</a><a href="so-quan-ly.html">Sổ quản lý tòa nhà</a><a href="#lien-he">Liên hệ</a></nav>
   <a class="call" data-tel href="#">☎ <span data-lien-he></span></a>
 </div></header>
 
@@ -63,7 +63,7 @@
         <div class="meta">${[s.phong && s.phong + " phòng", isFinite(s.dtDatSo) && fmt(s.dtDatSo, 1) + " m² đất", s.tang && s.tang + " tầng"].filter(Boolean).join(" · ")}</div>
         <div class="d-price num">${isFinite(s.giaSo) ? fmt(s.giaSo, 1) + " tỷ" : "Giá: liên hệ"}</div>
         ${isFinite(s.loiSuatSo) ? `<div class="yield num">Lợi suất gộp ${pct(s.loiSuatSo)}/năm</div>` : ""}
-        <div class="btns" style="margin-top:18px">
+        <div class="btns full" style="margin-top:18px">
           <a class="btn primary" data-zalo href="#">Nhắn Zalo nhận hồ sơ</a>
           <a class="btn" href="${esc(linkTinh(s))}">Tự tính dòng tiền tòa này</a>
         </div>
