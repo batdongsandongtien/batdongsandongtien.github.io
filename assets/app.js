@@ -110,6 +110,7 @@
   function giaoDienChung() {
     document.querySelectorAll("[data-brand]").forEach(el => el.textContent = C.thuongHieu);
     document.querySelectorAll("[data-slogan]").forEach(el => el.textContent = C.khauHieu);
+    document.querySelectorAll("[data-so]").forEach(el => el.textContent = C.dienThoai.replace(/(\d{4})(\d{3})(\d{3})/, "$1 $2 $3"));
     document.querySelectorAll("[data-lien-he]").forEach(el => el.textContent = C.chuyenVien + " · " + C.dienThoai.replace(/(\d{4})(\d{3})(\d{3})/, "$1 $2 $3"));
     document.querySelectorAll("[data-tel]").forEach(el => el.href = "tel:" + C.dienThoai);
     document.querySelectorAll("[data-zalo]").forEach(el => { el.href = "https://zalo.me/" + C.zalo; el.target = "_blank"; el.rel = "noopener"; });
