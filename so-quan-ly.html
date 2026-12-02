@@ -10,12 +10,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <style>
-.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.key{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;max-width:1000px}
+.key li{border-top:1px solid var(--dark-line);padding:18px 0 0}
+.key .n{display:block;font-family:var(--serif);font-size:14px;color:var(--on-dark-3);margin-bottom:8px}
+.key b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.25;color:var(--on-dark);margin-bottom:8px}
+.key li>span:last-child{display:block;font-size:14px;line-height:1.6;color:var(--on-dark-2)}
+@media (max-width:760px){.key{grid-template-columns:1fr;gap:0}.key li{padding:16px 0 18px}.key b{font-size:20px}}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .feat div{background:var(--surface);padding:18px}
 .feat b{display:block;font-family:var(--serif);font-weight:400;font-size:18px;margin-bottom:4px}
 .feat span{font-size:14px;color:var(--ink-2)}
 .split{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:start;padding-bottom:20px}
-@media (max-width:860px){.split{grid-template-columns:1fr}}
+@media (max-width:860px){.split{grid-template-columns:1fr}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.feat{grid-template-columns:1fr}}
 .steps{margin:0;padding-left:20px;color:var(--ink-2)}
 .steps li{margin-bottom:10px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
@@ -53,19 +60,24 @@
 <section class="hero"><div class="wrap">
   <div class="eyebrow">Tặng miễn phí cho chủ tòa</div>
   <h1>Sổ quản lý tòa nhà cho thuê<span class="dot">.</span></h1>
-  <p>Một file Google Sheets gom hợp đồng, công nợ, chỉ số điện nước và phiếu đề nghị thanh toán của cả tòa. Sổ nằm trong Google Drive của anh chị, không cần cài phần mềm, không mất phí.</p>
-  <div class="btns" style="margin-top:26px"><a class="btn primary" href="#nhan-so">Nhận sổ miễn phí</a></div>
+  <p>Một file Google Sheets cho cả tòa: không cài phần mềm, không mất phí.</p>
+  <ol class="key">
+    <li><span class="n">01</span><b>Tự tính công nợ</b><span>Tiền phòng, điện nước, dịch vụ và nợ kỳ trước tự cộng cho từng phòng mỗi kỳ.</span></li>
+    <li><span class="n">02</span><b>Tự gửi mã QR đúng số tiền</b><span>Mỗi phòng nhận phiếu đề nghị thanh toán kèm mã QR chuyển khoản đúng số phải trả, gửi từ Gmail của anh chị sau một lần bấm duyệt.</span></li>
+    <li><span class="n">03</span><b>Bảo mật trên Drive của chủ tòa</b><span>Sổ nằm trong Google Drive của chính anh chị. Chúng tôi không xem được, trừ khi anh chị chủ động chia sẻ.</span></li>
+  </ol>
+  <div class="btns" style="margin-top:30px"><a class="btn primary" href="#nhan-so">Nhận sổ miễn phí</a></div>
 </div></section>
 
 <main class="wrap">
   <h2 class="sec">Sổ làm được gì<span class="dot">.</span></h2>
   <div class="feat">
-    <div><b>Hợp đồng thuê</b><span>Danh sách phòng, khách thuê, giá thuê, tiền cọc, ngày hết hạn. Có mẫu hợp đồng song ngữ Việt – Anh.</span></div>
-    <div><b>Điện nước</b><span>Tạo dòng chốt chỉ số mỗi kỳ, tự điền số cũ. Anh chị chỉ gõ số mới.</span></div>
     <div><b>Công nợ hằng tháng</b><span>Tự cộng tiền phòng, điện nước, dịch vụ và nợ kỳ trước cho từng phòng.</span></div>
     <div><b>Phiếu thanh toán có mã QR</b><span>Phiếu đề nghị thanh toán tiếng Việt hoặc tiếng Anh, kèm mã QR chuyển khoản đúng số tiền.</span></div>
     <div><b>Gửi email cho khách</b><span>Duyệt rồi gửi đề nghị thanh toán từ Gmail của anh chị. Có chế độ tự lập công nợ và nhắc duyệt vào ngày chốt.</span></div>
     <div><b>Dữ liệu của anh chị</b><span>Bản sao nằm trong Drive của anh chị. Chúng tôi không xem được sổ, trừ khi anh chị chủ động chia sẻ.</span></div>
+    <div><b>Hợp đồng thuê</b><span>Danh sách phòng, khách thuê, giá thuê, tiền cọc, ngày hết hạn. Có mẫu hợp đồng song ngữ Việt – Anh.</span></div>
+    <div><b>Điện nước</b><span>Tạo dòng chốt chỉ số mỗi kỳ, tự điền số cũ. Anh chị chỉ gõ số mới.</span></div>
   </div>
 
   <div class="split" id="nhan-so" style="padding-top:44px">
