@@ -64,8 +64,10 @@
 @media (max-width:760px){.why{grid-template-columns:1fr;gap:28px}.why figure{position:static}}
 
 /* Dải chữ */
-.strip{background:var(--surface-2);overflow:hidden;white-space:nowrap;padding:14px 0;font-size:clamp(15px,1.6vw,20px);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
-.strip span{padding:0 22px}
+.strip{background:var(--surface-2);padding:18px 0;font-size:clamp(14px,1.35vw,18px);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;white-space:nowrap}
+.strip i{font-style:normal;color:var(--muted)}
+@media (max-width:760px){.strip{padding:16px 0;font-size:12.5px}.strip .wrap{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;row-gap:10px}.strip i{display:none}.strip span:nth-of-type(3n+2){text-align:center}.strip span:nth-of-type(3n){text-align:right}}
 
 /* Lưới ảnh sát nhau */
 .pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start;padding:72px 0 120px}
@@ -147,7 +149,7 @@
   </div>
 </div></section>
 
-<div class="strip" aria-hidden="true"><span>Môi giới</span>·<span>Cho thuê</span>·<span>Vận hành</span>·<span>Pháp lý</span>·<span>Thiết kế thi công</span>·<span>Vay vốn</span>·<span>Hà Nội</span></div>
+<div class="strip" aria-hidden="true"><div class="wrap"><span>Môi giới</span><i>·</i><span>Cho thuê</span><i>·</i><span>Vận hành</span><i>·</i><span>Pháp lý</span><i>·</i><span>Thiết kế thi công</span><i>·</i><span>Vay vốn</span></div></div>
 
 <div class="wrap"><div class="pics">
   <img src="assets/img/gioi-thieu/toa-2.jpg" alt="Tòa nhà căn hộ dịch vụ mặt kính" loading="lazy">
