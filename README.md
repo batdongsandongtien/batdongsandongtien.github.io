@@ -15,6 +15,7 @@ Trang tĩnh (HTML/CSS/JS, không cần build), chạy trên GitHub Pages.
 - Tab đó tự lấy từ **Giỏ hàng chung** những dòng tick cột **Đăng web**, và chỉ những cột được phép công khai (không có địa chỉ cụ thể, phí môi giới, sale đầu chủ, ghi chú, link hồ sơ).
 - File phải chia sẻ "Bất kỳ ai có đường liên kết: Người xem". Trang đọc qua `https://docs.google.com/spreadsheets/d/<ID>/gviz/tq?tqx=out:csv&sheet=Web`.
 - Ảnh: cột "Ảnh đại diện" là link file ảnh trên Drive; file ảnh phải để "ai có link đều xem được".
+- Bộ ảnh trang chi tiết: cột "Ảnh khác (web)" chứa thêm link file ảnh Drive, mỗi link một dòng (cũng để "ai có link đều xem được"). Ảnh hiện trọn khung, không cắt; trang chi tiết có mũi tên, ảnh nhỏ, vuốt và xem toàn màn hình. Không đưa ảnh sổ, giấy tờ pháp lý; ảnh lộ số nhà hoặc biển số xe vẫn được đăng.
 - Xem bố cục với dữ liệu minh họa: mở `bang-hang.html?demo` (đọc `data/minh-hoa.csv`).
 
 ## Sửa thông tin liên hệ
