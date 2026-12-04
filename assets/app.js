@@ -41,7 +41,7 @@
     giaThue: "Giá cho thuê (tr/tháng)", donGia: "Đơn giá bán (tr/m²)", doanhThu: "Doanh thu thuê hiện tại (tr/tháng)", loiSuat: "Lợi suất gộp/năm",
     trangThai: "Trạng thái", capNhat: "Ngày cập nhật", dtSuDung: "DT sử dụng (m²)", dtXayDung: "DT xây dựng (m²)",
     hienTrang: "Hiện trạng", khoan: "Cho thuê khoán (tr/tháng)", moTa: "Mô tả ngắn (web)", anh: "Ảnh đại diện (link Drive, để công khai)",
-    anhKhac: "Ảnh khác (web)"
+    anhKhac: "Ảnh khác (web)", maCu: "Mã cũ", lat: "Vĩ độ (gần đúng, web)", lng: "Kinh độ (gần đúng, web)"
   };
 
   function chuanHoa(rows) {
@@ -62,6 +62,9 @@
       sp.loiSuatSo = phanTram(sp.loiSuat);
       if (!isFinite(sp.loiSuatSo) && sp.giaSo > 0 && sp.doanhThuSo > 0) sp.loiSuatSo = sp.doanhThuSo * 12 / (sp.giaSo * 1000);
       sp.loiSuatKhoan = sp.giaSo > 0 && sp.khoanSo > 0 ? sp.khoanSo * 12 / (sp.giaSo * 1000) : NaN;
+      // Tọa độ gần đúng (không phải vị trí chính xác của tòa)
+      sp.latSo = so(sp.lat); sp.lngSo = so(sp.lng);
+      sp.coViTri = isFinite(sp.latSo) && isFinite(sp.lngSo) && Math.abs(sp.latSo) <= 90 && Math.abs(sp.lngSo) <= 180;
       sp.anhUrl = anhDrive(sp.anh);
       // Bộ ảnh của tòa: ảnh đại diện trước, rồi các ảnh khác (mỗi link một dòng), bỏ trùng
       const links = [sp.anh, ...String(sp.anhKhac).split(/[\s,;]+/)].filter(Boolean);
@@ -131,6 +134,13 @@
     return `<img class="ph-bg" src="${u}" alt="" aria-hidden="true"${lazy ? ' loading="lazy"' : ""} referrerpolicy="no-referrer"><img class="ph-img" src="${u}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""} referrerpolicy="no-referrer" onerror="this.previousElementSibling&&this.previousElementSibling.remove();this.remove()">`;
   }
 
-  window.BDS = { taiBangHang, fmt, pct, esc, viTri, dangBan, nhanTrangThai, linkTinh, giaoDienChung, so, khungAnh };
+  // Tìm tòa theo mã mới; link cũ dùng mã ZL-SPxxx vẫn mở được nhờ cột "Mã cũ"
+  function timSP(ds, ma) {
+    const k = String(ma || "").trim().toUpperCase();
+    if (!k) return null;
+    return ds.find(s => s.ma.toUpperCase() === k) || ds.find(s => s.maCu && s.maCu.toUpperCase() === k) || null;
+  }
+
+  window.BDS = { timSP, taiBangHang, fmt, pct, esc, viTri, dangBan, nhanTrangThai, linkTinh, giaoDienChung, so, khungAnh };
   document.addEventListener("DOMContentLoaded", giaoDienChung);
 })();

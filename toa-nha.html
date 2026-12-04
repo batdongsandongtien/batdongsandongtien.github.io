@@ -23,7 +23,7 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="./" data-brand>Minh Trí Group</a>
-  <nav class="nav"><a href="./">Giới thiệu</a><a href="bang-hang.html" aria-current="page">Bảng hàng</a><a href="tinh-dong-tien.html">Tính dòng tiền</a><a href="so-quan-ly.html">Sổ quản lý<span class="dt"> tòa nhà</span></a><a href="#lien-he">Liên hệ</a></nav>
+  <nav class="nav"><a href="./">Giới thiệu</a><a href="bang-hang.html" aria-current="page">Bảng hàng</a><a href="ban-do.html">Bản đồ</a><a href="tinh-dong-tien.html">Tính dòng tiền</a><a href="so-quan-ly.html">Sổ quản lý<span class="dt"> tòa nhà</span></a><a href="#lien-he">Liên hệ</a></nav>
   <a class="call" data-tel href="#">☎ <span data-so></span></a>
 </div></header>
 
@@ -39,12 +39,14 @@
 <script src="assets/app.js"></script>
 <script>
 (async () => {
-  const { taiBangHang, fmt, pct, esc, viTri, nhanTrangThai, linkTinh, giaoDienChung, khungAnh } = BDS;
+  const { timSP, taiBangHang, fmt, pct, esc, viTri, nhanTrangThai, linkTinh, giaoDienChung, khungAnh } = BDS;
   const main = document.getElementById("main");
   const q = new URLSearchParams(location.search), ma = q.get("ma");
   let ds = [], demo = false;
   try { ({ ds, demo } = await taiBangHang()); } catch (e) { main.innerHTML = '<div class="state">Chưa tải được thông tin. Vui lòng thử lại sau.</div>'; return; }
-  const s = ds.find(x => x.ma === ma);
+  const s = timSP(ds, ma);
+  // Link cũ (mã ZL-SPxxx): đổi địa chỉ trang sang mã mới
+  if (s && s.ma !== ma) { q.set("ma", s.ma); history.replaceState(null, "", "?" + q.toString()); }
   const back = "bang-hang.html" + (demo ? "?demo" : "");
   if (!s) { main.innerHTML = `<div class="state">Không tìm thấy tòa này, có thể đã bán hoặc ngừng chào. <a href="${back}">Xem bảng hàng</a></div>`; return; }
 
@@ -79,6 +81,7 @@
           <a class="btn primary" data-zalo href="#">Nhắn Zalo nhận hồ sơ</a>
           <a class="btn" href="${esc(linkTinh(s))}">Tự tính dòng tiền tòa này</a>
         </div>
+        ${s.coViTri ? `<p class="note"><a href="ban-do.html?ma=${encodeURIComponent(s.ma)}">Xem khu vực trên bản đồ →</a></p>` : ""}
         <p class="note">Địa chỉ cụ thể, sổ và hợp đồng thuê gửi khi anh chị liên hệ. Lời nhắn gợi ý: “${esc(decodeURIComponent(msg))}”</p>
       </div>
     </div>

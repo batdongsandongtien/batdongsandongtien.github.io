@@ -187,3 +187,41 @@ h2.sec{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;line-heig
   .btns.full .btn{flex:1 1 100%}
   .tbl-hint{display:block}
 }
+
+/* Liên kết sang bản đồ ở trang bảng hàng */
+.map-link{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--ink);border-radius:var(--r);padding:9px 14px;min-height:42px;display:inline-flex;align-items:center}
+.map-link:hover{background:var(--ink);color:var(--bg)}
+
+/* Trang bản đồ */
+.map-page .filters{padding-top:16px}
+.map-wrap{display:grid;grid-template-columns:320px 1fr;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface);height:calc(100vh - 190px);min-height:520px;margin-bottom:28px}
+.map-list{overflow-y:auto;border-right:1px solid var(--line)}
+.map-list h3{position:sticky;top:0;margin:0;padding:10px 14px;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);border-bottom:1px solid var(--line);z-index:1}
+.map-list button{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;width:100%;text-align:left;font:inherit;font-size:13.5px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 14px;cursor:pointer}
+.map-list button:hover,.map-list button[aria-current="true"]{background:var(--surface-2)}
+.map-list .c{font-weight:600}
+.map-list .p{text-align:right;font-weight:600}
+.map-list .s{grid-column:2/4;color:var(--muted);font-size:12.5px}
+#map{width:100%;height:100%;background:var(--surface-2)}
+@media (max-width:860px){
+  .map-wrap{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto;min-height:0}
+  .map-list{border-right:0;border-top:1px solid var(--line);order:2;max-height:none}
+}
+/* Nhãn mã trên bản đồ */
+.pin-wrap{background:none;border:0}
+.pin{position:absolute;left:0;bottom:0;transform:translate(-50%,-8px);white-space:nowrap;font:600 11.5px/1 var(--sans);letter-spacing:.03em;color:#fff;background:#1a1a18;padding:5px 7px;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.3);cursor:pointer}
+.pin::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#1a1a18}
+.pin.on{background:var(--accent)}
+.pin.on::after{border-top-color:var(--accent)}
+/* Khung thông tin khi bấm vào nhãn */
+.leaflet-popup-content-wrapper{border-radius:var(--r);padding:0;overflow:hidden;background:var(--surface);color:var(--ink)}
+.leaflet-popup-tip{background:var(--surface)}
+.leaflet-popup-content{margin:0;width:270px!important;font:300 13.5px/1.5 var(--sans)}
+.pp .ph{aspect-ratio:4/3}
+.pp .in{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.pp .t{font-family:var(--serif);font-size:18px;line-height:1.25;margin:0}
+.pp .pr{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.pp .pr b{font-family:var(--serif);font-weight:400;font-size:22px}
+.pp a.go{display:flex;justify-content:center;align-items:center;min-height:40px;margin-top:6px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border-radius:var(--r)}
+.pp .gan{font-size:11.5px;color:var(--muted)}
+.leaflet-container a.leaflet-popup-close-button{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);z-index:3}
