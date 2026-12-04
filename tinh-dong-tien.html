@@ -221,8 +221,8 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
     <div class="grid">
       <div class="field has-unit"><label for="occ">Tỷ lệ lấp đầy</label><input id="occ" type="number" inputmode="decimal" min="0" max="100" value="90"><span class="unit">%</span></div>
       <div class="field has-unit"><label for="other">Thu khác: dịch vụ, gửi xe, điện nước</label><input id="other" type="number" inputmode="decimal" value="8"><span class="unit">tr/tháng</span></div>
-      <div class="field has-unit"><label for="fixed">Chi phí cố định: điện nước chung, vệ sinh, quản lý, internet, PCCC…</label><input id="fixed" type="number" inputmode="decimal" value="21.5"><span class="unit">tr/tháng</span></div>
-      <div class="field has-unit"><label for="maint">Bảo trì, sửa chữa</label><input id="maint" type="number" inputmode="decimal" value="5"><span class="unit">% DT</span></div>
+      <div class="field has-unit"><label for="fixed">Chi phí cố định: điện nước chung, vệ sinh, quản lý, internet, PCCC…</label><input id="fixed" type="number" inputmode="decimal" placeholder="Nhập theo thực tế"><span class="unit">tr/tháng</span></div>
+      <div class="field has-unit"><label for="maint">Bảo trì, sửa chữa</label><input id="maint" type="number" inputmode="decimal" placeholder="Nhập theo thực tế"><span class="unit">% DT</span></div>
       <div class="field has-unit"><label for="tax">Thuế cho thuê</label><input id="tax" type="number" inputmode="decimal" value="10"><span class="unit">% DT</span></div>
       <div class="field has-unit"><label for="target">Lợi suất ròng mong muốn</label><input id="target" type="number" inputmode="decimal" step="0.1" value="6"><span class="unit">%/năm</span></div>
     </div>
@@ -329,7 +329,7 @@ if (Q.has("gia")) {
   if (Q.get("phong")) addRoom("Phòng (giá thuê bình quân)", Q.get("phong"), Q.get("thue") || "");
   else addRoom();
   $("occ").value = 100; $("other").value = 0;
-  $("prefillNote").innerHTML = '<p class="prefill" style="color:var(--ink);margin-top:14px">Đã điền sẵn giá và doanh thu hiện tại của tòa (lấp đầy 100%, thu khác 0). Chi phí vận hành, thuế và khoản vay đang là số mặc định, anh chị chỉnh theo thực tế.</p>';
+  $("prefillNote").innerHTML = '<p class="prefill" style="color:var(--ink);margin-top:14px">Đã điền sẵn giá và doanh thu hiện tại của tòa (lấp đầy 100%, thu khác 0). Chi phí cố định và bảo trì để trống, anh chị nhập theo thực tế; thuế và khoản vay đang là số mặc định.</p>';
 } else {
   [["Studio", 20, 6], ["1 phòng ngủ", 8, 8.5], ["Mặt bằng tầng 1", 1, 25]].forEach(r => addRoom(...r));
 }
