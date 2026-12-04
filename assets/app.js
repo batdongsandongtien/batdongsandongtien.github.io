@@ -40,7 +40,8 @@
     tang: "Số tầng", phong: "Số phòng / căn", ngo: "Đường / ngõ", phapLy: "Pháp lý", gia: "Giá bán (tỷ)",
     giaThue: "Giá cho thuê (tr/tháng)", donGia: "Đơn giá bán (tr/m²)", doanhThu: "Doanh thu thuê hiện tại (tr/tháng)", loiSuat: "Lợi suất gộp/năm",
     trangThai: "Trạng thái", capNhat: "Ngày cập nhật", dtSuDung: "DT sử dụng (m²)", dtXayDung: "DT xây dựng (m²)",
-    hienTrang: "Hiện trạng", khoan: "Cho thuê khoán (tr/tháng)", moTa: "Mô tả ngắn (web)", anh: "Ảnh đại diện (link Drive, để công khai)"
+    hienTrang: "Hiện trạng", khoan: "Cho thuê khoán (tr/tháng)", moTa: "Mô tả ngắn (web)", anh: "Ảnh đại diện (link Drive, để công khai)",
+    anhKhac: "Ảnh khác (web)"
   };
 
   function chuanHoa(rows) {
@@ -62,15 +63,20 @@
       if (!isFinite(sp.loiSuatSo) && sp.giaSo > 0 && sp.doanhThuSo > 0) sp.loiSuatSo = sp.doanhThuSo * 12 / (sp.giaSo * 1000);
       sp.loiSuatKhoan = sp.giaSo > 0 && sp.khoanSo > 0 ? sp.khoanSo * 12 / (sp.giaSo * 1000) : NaN;
       sp.anhUrl = anhDrive(sp.anh);
+      // Bộ ảnh của tòa: ảnh đại diện trước, rồi các ảnh khác (mỗi link một dòng), bỏ trùng
+      const links = [sp.anh, ...String(sp.anhKhac).split(/[\s,;]+/)].filter(Boolean);
+      const seen = new Set();
+      sp.boAnh = links.map(l => ({ lon: anhDrive(l), nho: anhDrive(l, 480) }))
+        .filter(a => a.lon && !seen.has(a.lon) && seen.add(a.lon));
       return sp;
     }).filter(sp => sp.ma);
   }
 
   // Link Drive -> ảnh xem được (file phải để "ai có link đều xem được")
-  function anhDrive(link) {
+  function anhDrive(link, rong = 1600) {
     if (!link) return "";
     const m = link.match(/\/d\/([\w-]{20,})/) || link.match(/[?&]id=([\w-]{20,})/);
-    if (m) return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w1600";
+    if (m) return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w" + rong;
     return /^https?:\/\//.test(link) ? link : "";
   }
 
@@ -117,6 +123,14 @@
     const nam = document.querySelector("[data-nam]"); if (nam) nam.textContent = new Date().getFullYear();
   }
 
-  window.BDS = { taiBangHang, fmt, pct, esc, viTri, dangBan, nhanTrangThai, linkTinh, giaoDienChung, so };
+  // Ảnh hiện trọn khung, không cắt: nền là chính ảnh đó làm mờ, ảnh thật nằm giữa
+  function khungAnh(url, alt, lazy) {
+    if (!url) return "";
+    const u = esc(url);
+    // Nền dùng thẻ img (không dùng background-image) để giữ referrerpolicy, Drive mới trả ảnh
+    return `<img class="ph-bg" src="${u}" alt="" aria-hidden="true"${lazy ? ' loading="lazy"' : ""} referrerpolicy="no-referrer"><img class="ph-img" src="${u}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""} referrerpolicy="no-referrer" onerror="this.previousElementSibling&&this.previousElementSibling.remove();this.remove()">`;
+  }
+
+  window.BDS = { taiBangHang, fmt, pct, esc, viTri, dangBan, nhanTrangThai, linkTinh, giaoDienChung, so, khungAnh };
   document.addEventListener("DOMContentLoaded", giaoDienChung);
 })();
