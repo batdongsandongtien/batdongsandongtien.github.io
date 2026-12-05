@@ -11,7 +11,7 @@
 <meta property="og:title" content="Tính dòng tiền tòa nhà | Minh Trí Group">
 <meta property="og:description" content="Tự đánh giá lợi suất và dòng tiền tòa nhà cho thuê trong 2 phút.">
 <meta property="og:url" content="https://khoitran279.github.io/minhtribds/tinh-dong-tien.html">
-<meta property="og:image" content="https://khoitran279.github.io/minhtribds/assets/img/og/tinh-dong-tien-v3.jpg">
+<meta property="og:image" content="https://khoitran279.github.io/minhtribds/assets/img/og/tinh-dong-tien-v4.jpg">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,23 +23,23 @@
    CẤU HÌNH NHANH: sửa thông tin liên hệ ở cuối file (const LIEN_HE)
    ========================================================= */
 :root{
-  --navy:#3f3c3a; --navy-2:#33302e; --gold:#3f3c3a; --gold-soft:#e9e4dc; --red:#e8302a;
-  --bg:#ece8e1; --card:#f7f5f1; --ink:#141412; --muted:#55524c; --line:#cfc8bc;
+  --navy:#3f3c3a; --navy-2:#33302e; --gold:#3f3c3a; --gold-soft:#f3f2ef; --red:#e8302a;
+  --bg:#fdfdfc; --card:#ffffff; --ink:#111110; --muted:#4f4d49; --line:#e2dfd9;
   --good:#2f6b4a; --good-bg:#e4eee7; --warn:#9a5d12; --warn-bg:#f6ead8; --bad:#a8322a; --bad-bg:#f6e1de;
-  --input:#fcfbf8;
+  --input:#f5f4f1; --input-line:#d4d1ca;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --navy:#2a2827; --navy-2:#222120; --gold:#b3ada4; --red:#ec4a3f;
     --bg:#181816; --card:#21201e; --ink:#f1efe8; --muted:#aaa59c; --line:#423f3a;
-    --gold-soft:#2b2926; --input:#2b2926;
+    --gold-soft:#2b2926; --input:#2b2926; --input-line:#45423d;
     --good-bg:#16352a; --warn-bg:#3a2c16; --bad-bg:#3d1e1c; --good:#5fd08f; --warn:#f0b35a; --bad:#ff8a80;
   }
 }
 :root[data-theme="dark"]{
   --navy:#2a2827; --navy-2:#222120; --gold:#b3ada4; --red:#ec4a3f;
   --bg:#181816; --card:#21201e; --ink:#f1efe8; --muted:#aaa59c; --line:#423f3a;
-  --gold-soft:#2b2926; --input:#2b2926;
+  --gold-soft:#2b2926; --input:#2b2926; --input-line:#45423d;
   --good-bg:#16352a; --warn-bg:#3a2c16; --bad-bg:#3d1e1c; --good:#5fd08f; --warn:#f0b35a; --bad:#ff8a80;
 }
 /* Chữ số giữ font cũ, chữ thường theo mẫu Wix */
@@ -52,7 +52,7 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"So Sans","Be Vietnam Pro","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-weight:400;font-size:15px;line-height:1.55}
 .wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
-.sheet{background:var(--card);border-radius:4px;border:1px solid var(--line);overflow:hidden}
+.sheet{background:var(--card);border-radius:4px;border:1px solid var(--input-line);overflow:hidden}
 
 /* Header phiếu */
 .head{background:var(--navy);color:#fff;padding:26px 24px 22px;position:relative}
@@ -70,10 +70,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"So Sans","Be Vi
 .hint{font-size:12.5px;color:var(--muted);margin:-8px 0 14px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;align-items:end}
 .full{grid-column:1/-1}
-label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:5px}
+label{display:block;font-size:13px;font-weight:500;color:var(--ink);margin-bottom:5px}
 .field{position:relative}
-input,select{width:100%;font:inherit;color:var(--ink);background:var(--input);border:1px solid var(--line);border-radius:2px;padding:10px 12px;min-height:44px;outline:none;transition:border-color .15s}
-input:focus,select:focus{border-color:var(--gold)}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--input);border:1px solid var(--input-line);border-radius:2px;padding:10px 12px;min-height:44px;outline:none;transition:border-color .15s,background .15s}
+input:focus,select:focus{border-color:var(--ink);background:var(--card)}
 .unit{position:absolute;right:12px;bottom:11px;font-size:13px;color:var(--muted);pointer-events:none}
 .field.has-unit input{padding-right:64px}
 input[type=number]{-moz-appearance:textfield}
@@ -158,8 +158,10 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .print-only{display:none}
 /* Bản in / Lưu PDF: luôn nền trắng chữ đen (kể cả khi máy đang chế độ tối), gọn trong 2–3 trang A4,
    không in thanh menu dính đầu trang, không để khoảng trắng lớn giữa các phần */
-@page{size:A4;margin:12mm 12mm 14mm}
+@page{size:A4;margin:0}  /* lề 0 để trình duyệt không in đường link/số trang; lề thật đặt bằng padding body */
 @media print{
+  body{padding:12mm 12mm 16mm!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .printmark{display:block!important;position:fixed;left:0;right:0;bottom:6mm;text-align:center;font-size:10px;letter-spacing:.06em;color:#444}
   :root,:root[data-theme="dark"],:root:not([data-theme="light"]){
     --bg:#fff; --card:#fff; --ink:#111; --muted:#444; --line:#bdb6aa; --gold-soft:#f1eee8; --input:#fff;
     --navy:#111; --navy-2:#111; --gold:#111;
@@ -325,6 +327,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
   </footer>
 </div>
 </div>
+<div class="printmark" hidden>Minh Trí Group © 2026</div>
 <div class="toast" id="toast"></div>
 
 <script src="assets/config.js"></script>
