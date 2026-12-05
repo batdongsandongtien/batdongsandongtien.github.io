@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="assets/style.css?v=20261205b">
+<link rel="stylesheet" href="assets/style.css?v=20261205c">
 </head>
 <body class="map-page">
 <header class="top"><div class="wrap">
@@ -54,7 +54,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="assets/config.js"></script>
-<script src="assets/app.js?v=20261205b"></script>
+<script src="assets/app.js?v=20261205c"></script>
 <script>
 (async () => {
   const { taiBangHang, fmt, pct, esc, dangBan, khungAnh, timSP } = BDS;
@@ -79,9 +79,6 @@
     lop.on("tileerror", () => { if (++loi >= 3 && !ok && iNguon < nguon.length - 1) { map.removeLayer(lop); iNguon++; nen(); } });
     lop.addTo(map);
   })();
-  // Nhìn rộng: chỉ hiện chấm để không chồng chữ; phóng gần (từ mức 14) mới hiện mã
-  const capZoom = () => document.getElementById("map").classList.toggle("z-xa", map.getZoom() < 14);
-  map.on("zoomend", capZoom); capZoom();
 
   let ds = [], demo = false;
   try { ({ ds, demo } = await taiBangHang()); }
@@ -126,7 +123,7 @@
     nhom.clearLayers(); for (const k in marker) delete marker[k];
     ds2.forEach(s => {
       const m = L.marker([s.latSo, s.lngSo], {
-        icon: L.divIcon({ className: "pin-wrap", html: `<span class="pin">${esc(s.ma)}</span>`, iconSize: [0, 0] }),
+        icon: L.divIcon({ className: "pin-wrap", html: `<span class="pin" aria-hidden="true"></span>`, iconSize: [0, 0], popupAnchor: [0, -12] }),
         title: s.ma + " · " + s.khuVuc, keyboard: true, riseOnHover: true
       }).bindPopup(() => popup(s), { maxWidth: 270, minWidth: 270, autoPanPaddingTopLeft: [20, 20], autoPanPaddingBottomRight: [20, 20] });
       m.on("popupopen", ev => {
@@ -146,7 +143,6 @@
       : '<div class="state">Chưa có tòa phù hợp bộ lọc.</div>';
     count.textContent = ds2.length + " tòa trên bản đồ";
     if (!giuKhung && ds2.length) map.fitBounds(nhom.getBounds(), { padding: [40, 40], maxZoom: 15, animate: false });
-    capZoom();
   }
 
   function mo(ma) {
