@@ -203,9 +203,8 @@ h2.sec{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;line-heig
 .map-list .p{text-align:right;font-weight:600}
 .map-list .s{grid-column:2/4;color:var(--muted);font-size:12.5px}
 #map{width:100%;height:100%;background:var(--surface-2)}
-/* Nền bản đồ xám, trầm, hợp tông trang */
-#map .leaflet-tile-pane{filter:grayscale(1) contrast(.92) brightness(1.04)}
-@media (prefers-color-scheme: dark){#map .leaflet-tile-pane{filter:grayscale(1) invert(.92) contrast(.85) brightness(.9)}}
+/* Nền bản đồ giữ màu địa hình; chế độ tối chỉ dịu bớt độ sáng */
+@media (prefers-color-scheme: dark){#map .leaflet-tile-pane{filter:brightness(.85) contrast(.95)}}
 @media (max-width:860px){
   .map-wrap{grid-template-columns:1fr;grid-template-rows:max(72vh,460px) auto;height:auto;min-height:0}
   .map-list{border-right:0;border-top:1px solid var(--line);order:2;max-height:none}
