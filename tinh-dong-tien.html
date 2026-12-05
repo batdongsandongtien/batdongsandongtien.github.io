@@ -24,22 +24,22 @@
    ========================================================= */
 :root{
   --navy:#3f3c3a; --navy-2:#33302e; --gold:#3f3c3a; --gold-soft:#f1f0ec; --red:#e8302a;
-  --bg:#fbfbf9; --card:#ffffff; --ink:#1a1a18; --muted:#6b6862; --line:#e6e4df;
+  --bg:#fbfbf9; --card:#fdfdfb; --ink:#1a1a18; --muted:#5f5c57; --line:#e2dfd9;
   --good:#2f6b4a; --good-bg:#e4eee7; --warn:#9a5d12; --warn-bg:#f6ead8; --bad:#a8322a; --bad-bg:#f6e1de;
-  --input:#ffffff;
+  --input:#f6f5f2; --input-line:#d4d1ca;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --navy:#2a2827; --navy-2:#222120; --gold:#b3ada4; --red:#ec4a3f;
     --bg:#181816; --card:#21201e; --ink:#f1efe8; --muted:#8f8b83; --line:#35332f;
-    --gold-soft:#2b2926; --input:#2b2926;
+    --gold-soft:#2b2926; --input:#2b2926; --input-line:#45423d;
     --good-bg:#16352a; --warn-bg:#3a2c16; --bad-bg:#3d1e1c; --good:#5fd08f; --warn:#f0b35a; --bad:#ff8a80;
   }
 }
 :root[data-theme="dark"]{
   --navy:#2a2827; --navy-2:#222120; --gold:#b3ada4; --red:#ec4a3f;
   --bg:#181816; --card:#21201e; --ink:#f1efe8; --muted:#8f8b83; --line:#35332f;
-  --gold-soft:#2b2926; --input:#2b2926;
+  --gold-soft:#2b2926; --input:#2b2926; --input-line:#45423d;
   --good-bg:#16352a; --warn-bg:#3a2c16; --bad-bg:#3d1e1c; --good:#5fd08f; --warn:#f0b35a; --bad:#ff8a80;
 }
 /* Chữ số giữ font cũ, chữ thường theo mẫu Wix */
@@ -50,9 +50,9 @@
 @font-face{font-family:"So Sans";src:url(assets/fonts/so-sans-600.woff2) format("woff2");font-weight:600 900;unicode-range:U+0025,U+002B-002F,U+0030-0039,U+2212}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"So Sans","Be Vietnam Pro","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-weight:300;font-size:15px;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"So Sans","Be Vietnam Pro","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-weight:400;font-size:15px;line-height:1.5}
 .wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
-.sheet{background:var(--card);border-radius:4px;border:1px solid var(--line);overflow:hidden}
+.sheet{background:var(--card);border-radius:4px;border:1px solid var(--input-line);overflow:hidden}
 
 /* Header phiếu */
 .head{background:var(--navy);color:#fff;padding:26px 24px 22px;position:relative}
@@ -70,10 +70,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"So Sans","Be Vi
 .hint{font-size:12.5px;color:var(--muted);margin:-8px 0 14px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;align-items:end}
 .full{grid-column:1/-1}
-label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:5px}
+label{display:block;font-size:13px;font-weight:500;color:var(--ink);margin-bottom:5px}
 .field{position:relative}
-input,select{width:100%;font:inherit;color:var(--ink);background:var(--input);border:1px solid var(--line);border-radius:2px;padding:10px 12px;min-height:44px;outline:none;transition:border-color .15s}
-input:focus,select:focus{border-color:var(--gold)}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--input);border:1px solid var(--input-line);border-radius:2px;padding:10px 12px;min-height:44px;outline:none;transition:border-color .15s,background .15s}
+input:focus,select:focus{border-color:var(--ink);background:var(--card)}
 .unit{position:absolute;right:12px;bottom:11px;font-size:13px;color:var(--muted);pointer-events:none}
 .field.has-unit input{padding-right:64px}
 input[type=number]{-moz-appearance:textfield}
