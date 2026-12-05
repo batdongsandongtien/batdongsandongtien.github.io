@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="assets/style.css?v=20261205">
+<link rel="stylesheet" href="assets/style.css?v=20261205b">
 </head>
 <body class="map-page">
 <header class="top"><div class="wrap">
@@ -54,25 +54,27 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="assets/config.js"></script>
-<script src="assets/app.js?v=20261205"></script>
+<script src="assets/app.js?v=20261205b"></script>
 <script>
 (async () => {
   const { taiBangHang, fmt, pct, esc, dangBan, khungAnh, timSP } = BDS;
   const count = document.getElementById("count"), list = document.getElementById("list");
   if (!window.L) { count.textContent = ""; list.innerHTML = '<div class="state">Chưa tải được bản đồ. Anh chị thử tải lại trang hoặc xem dạng danh sách.</div>'; return; }
 
-  // Bản đồ nền OpenStreetMap (không cần khóa), làm xám bằng CSS cho hợp tông
+  // Bản đồ nền màu kiểu địa hình (Esri World Topo, không cần khóa, phải ghi nguồn)
   const map = L.map("map", { scrollWheelZoom: true, zoomControl: true }).setView([21.025, 105.81], 12);
-  // Máy chủ chính của OpenStreetMap; nếu mạng chặn thì tự chuyển sang máy chủ OSM Pháp (cùng dữ liệu)
+  // Nếu máy chủ Esri lỗi thì tự chuyển sang OpenStreetMap, rồi máy chủ OSM Pháp
   const nguon = [
-    { url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png" },
-    { url: "https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", subdomains: "abc" }
+    { url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", maxNativeZoom: 18,
+      attribution: 'Nền &copy; <a href="https://www.esri.com/">Esri</a>, HERE, Garmin, USGS, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' },
+    { url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' },
+    { url: "https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", subdomains: "abc", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }
   ];
   let iNguon = 0;
   (function nen() {
     let ok = 0, loi = 0;
-    const lop = L.tileLayer(nguon[iNguon].url, { maxZoom: 19, subdomains: nguon[iNguon].subdomains || "abc",
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' });
+    const n = nguon[iNguon];
+    const lop = L.tileLayer(n.url, { maxZoom: 19, maxNativeZoom: n.maxNativeZoom || 19, subdomains: n.subdomains || "abc", attribution: n.attribution });
     lop.on("tileload", () => ok++);
     lop.on("tileerror", () => { if (++loi >= 3 && !ok && iNguon < nguon.length - 1) { map.removeLayer(lop); iNguon++; nen(); } });
     lop.addTo(map);
