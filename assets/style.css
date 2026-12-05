@@ -209,15 +209,12 @@ h2.sec{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;line-heig
   .map-wrap{grid-template-columns:1fr;grid-template-rows:max(72vh,460px) auto;height:auto;min-height:0}
   .map-list{border-right:0;border-top:1px solid var(--line);order:2;max-height:none}
 }
-/* Nhãn mã trên bản đồ */
+/* Tòa trên bản đồ: chấm xanh lá viền trắng; tòa đang xem chuyển đỏ. Mã tòa xem trong khung thông tin và danh sách */
 .pin-wrap{background:none;border:0}
-.pin{position:absolute;left:0;bottom:0;transform:translate(-50%,-8px);white-space:nowrap;font:600 11.5px/1 var(--sans);letter-spacing:.03em;color:#fff;background:#1a1a18;padding:5px 7px;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.3);cursor:pointer}
-.pin::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#1a1a18}
-.pin.on{background:var(--accent)}
-.pin.on::after{border-top-color:var(--accent)}
-/* Nhìn rộng: nhãn thành chấm tròn */
-#map.z-xa .pin{width:14px;height:14px;padding:0;font-size:0;border-radius:50%;border:2px solid #fff;transform:translate(-50%,50%)}
-#map.z-xa .pin::after{display:none}
+.pin{position:absolute;left:0;top:0;width:18px;height:18px;transform:translate(-50%,-50%);border-radius:50%;background:#1e7a4c;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45);cursor:pointer;transition:transform .15s}
+.pin::before{content:"";position:absolute;inset:-12px;border-radius:50%} /* vùng bấm rộng hơn cho ngón tay */
+.pin:hover{transform:translate(-50%,-50%) scale(1.2)}
+.pin.on{background:var(--accent);transform:translate(-50%,-50%) scale(1.25)}
 /* Khung thông tin khi bấm vào nhãn */
 .leaflet-popup-content-wrapper{border-radius:var(--r);padding:0;overflow:hidden;background:var(--surface);color:var(--ink)}
 .leaflet-popup-tip{background:var(--surface)}
