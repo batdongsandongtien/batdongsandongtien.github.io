@@ -61,13 +61,25 @@
   const count = document.getElementById("count"), list = document.getElementById("list");
   if (!window.L) { count.textContent = ""; list.innerHTML = '<div class="state">Chưa tải được bản đồ. Anh chị thử tải lại trang hoặc xem dạng danh sách.</div>'; return; }
 
-  // Bản đồ nền tông trung tính (Hà Nội)
-  const toi = matchMedia("(prefers-color-scheme: dark)").matches;
+  // Bản đồ nền OpenStreetMap (không cần khóa), làm xám bằng CSS cho hợp tông
   const map = L.map("map", { scrollWheelZoom: true, zoomControl: true }).setView([21.025, 105.81], 12);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/" + (toi ? "dark_all" : "light_all") + "/{z}/{x}/{y}{r}.png", {
-    maxZoom: 19, subdomains: "abcd",
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-  }).addTo(map);
+  // Máy chủ chính của OpenStreetMap; nếu mạng chặn thì tự chuyển sang máy chủ OSM Pháp (cùng dữ liệu)
+  const nguon = [
+    { url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png" },
+    { url: "https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png", subdomains: "abc" }
+  ];
+  let iNguon = 0;
+  (function nen() {
+    let ok = 0, loi = 0;
+    const lop = L.tileLayer(nguon[iNguon].url, { maxZoom: 19, subdomains: nguon[iNguon].subdomains || "abc",
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' });
+    lop.on("tileload", () => ok++);
+    lop.on("tileerror", () => { if (++loi >= 3 && !ok && iNguon < nguon.length - 1) { map.removeLayer(lop); iNguon++; nen(); } });
+    lop.addTo(map);
+  })();
+  // Nhìn rộng: chỉ hiện chấm để không chồng chữ; phóng gần (từ mức 14) mới hiện mã
+  const capZoom = () => document.getElementById("map").classList.toggle("z-xa", map.getZoom() < 14);
+  map.on("zoomend", capZoom); capZoom();
 
   let ds = [], demo = false;
   try { ({ ds, demo } = await taiBangHang()); }
@@ -114,8 +126,11 @@
       const m = L.marker([s.latSo, s.lngSo], {
         icon: L.divIcon({ className: "pin-wrap", html: `<span class="pin">${esc(s.ma)}</span>`, iconSize: [0, 0] }),
         title: s.ma + " · " + s.khuVuc, keyboard: true, riseOnHover: true
-      }).bindPopup(() => popup(s), { maxWidth: 270, minWidth: 270, autoPanPadding: [20, 70] });
-      m.on("popupopen", () => { dangMo = s.ma; danhDau(s.ma, true); });
+      }).bindPopup(() => popup(s), { maxWidth: 270, minWidth: 270, autoPanPaddingTopLeft: [20, 20], autoPanPaddingBottomRight: [20, 20] });
+      m.on("popupopen", ev => {
+        dangMo = s.ma; danhDau(s.ma, true);
+        ev.popup.getElement().querySelectorAll("img").forEach(i => i.addEventListener("load", () => ev.popup.update(), { once: true }));
+      });
       m.on("popupclose", () => { danhDau(s.ma, false); if (dangMo === s.ma) dangMo = null; });
       m.addTo(nhom); marker[s.ma] = m;
     });
@@ -127,12 +142,15 @@
       : '<div class="state">Chưa có tòa phù hợp bộ lọc.</div>';
     count.textContent = ds2.length + " tòa trên bản đồ";
     if (!giuKhung && ds2.length) map.fitBounds(nhom.getBounds(), { padding: [40, 40], maxZoom: 15 });
+    capZoom();
   }
 
   function mo(ma) {
     const m = marker[ma]; if (!m) return;
+    // Mở khung sau khi bản đồ dừng di chuyển, để khung tự lùi vào trong, không bị cắt
+    map.once("moveend", () => m.openPopup());
     map.setView(m.getLatLng(), Math.max(map.getZoom(), 15), { animate: true });
-    m.openPopup();
+    if (map.getCenter().distanceTo(m.getLatLng()) < 1 && map.getZoom() >= 15) m.openPopup();
   }
   list.addEventListener("click", e => {
     const b = e.target.closest("[data-ma]"); if (!b) return;
