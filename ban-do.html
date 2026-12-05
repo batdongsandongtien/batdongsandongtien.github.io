@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20261205">
 </head>
 <body class="map-page">
 <header class="top"><div class="wrap">
@@ -54,7 +54,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="assets/config.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=20261205"></script>
 <script>
 (async () => {
   const { taiBangHang, fmt, pct, esc, dangBan, khungAnh, timSP } = BDS;
@@ -129,6 +129,8 @@
       }).bindPopup(() => popup(s), { maxWidth: 270, minWidth: 270, autoPanPaddingTopLeft: [20, 20], autoPanPaddingBottomRight: [20, 20] });
       m.on("popupopen", ev => {
         dangMo = s.ma; danhDau(s.ma, true);
+        // Khung không cao hơn bản đồ: màn hình quá thấp thì cuộn trong khung thay vì bị cắt
+        ev.popup.options.maxHeight = Math.max(240, map.getSize().y - 60); ev.popup.update();
         ev.popup.getElement().querySelectorAll("img").forEach(i => i.addEventListener("load", () => ev.popup.update(), { once: true }));
       });
       m.on("popupclose", () => { danhDau(s.ma, false); if (dangMo === s.ma) dangMo = null; });
@@ -141,16 +143,16 @@
       .map(s => `<button type="button" data-ma="${esc(s.ma)}"><span class="c">${esc(s.ma)}</span><span>${esc(s.loai || "")}</span><span class="p num">${isFinite(s.giaSo) ? fmt(s.giaSo, 1) + " tỷ" : "Liên hệ"}</span><span class="s num">${[s.phong && s.phong + " phòng", isFinite(s.loiSuatSo) && pct(s.loiSuatSo) + "/năm"].filter(Boolean).join(" · ")}</span></button>`).join("")).join("")
       : '<div class="state">Chưa có tòa phù hợp bộ lọc.</div>';
     count.textContent = ds2.length + " tòa trên bản đồ";
-    if (!giuKhung && ds2.length) map.fitBounds(nhom.getBounds(), { padding: [40, 40], maxZoom: 15 });
+    if (!giuKhung && ds2.length) map.fitBounds(nhom.getBounds(), { padding: [40, 40], maxZoom: 15, animate: false });
     capZoom();
   }
 
   function mo(ma) {
     const m = marker[ma]; if (!m) return;
-    // Mở khung sau khi bản đồ dừng di chuyển, để khung tự lùi vào trong, không bị cắt
-    map.once("moveend", () => m.openPopup());
-    map.setView(m.getLatLng(), Math.max(map.getZoom(), 15), { animate: true });
-    if (map.getCenter().distanceTo(m.getLatLng()) < 1 && map.getZoom() >= 15) m.openPopup();
+    // Đưa bản đồ tới tòa ngay (không chạy hiệu ứng) rồi mở khung, để khung luôn mở và tự lùi vào trong, không bị cắt
+    map.stop();
+    map.setView(m.getLatLng(), Math.max(map.getZoom(), 15), { animate: false });
+    m.openPopup();
   }
   list.addEventListener("click", e => {
     const b = e.target.closest("[data-ma]"); if (!b) return;
