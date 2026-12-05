@@ -19,6 +19,7 @@ Trang tĩnh (HTML/CSS/JS, không cần build), chạy trên GitHub Pages.
 - Bộ ảnh trang chi tiết: cột "Ảnh khác (web)" chứa thêm link file ảnh Drive, mỗi link một dòng (cũng để "ai có link đều xem được"). Ảnh hiện trọn khung, không cắt; trang chi tiết có mũi tên, ảnh nhỏ, vuốt và xem toàn màn hình. Không đưa ảnh sổ, giấy tờ pháp lý; ảnh lộ số nhà hoặc biển số xe vẫn được đăng.
 - Mã SP theo khu vực (quận cũ) + số thứ tự trong khu vực: CG01, NTL02, DD03… Link cũ dạng `ZL-SPxxx` vẫn mở được nhờ cột "Mã cũ".
 - Bản đồ dùng 2 cột "Vĩ độ (gần đúng, web)" và "Kinh độ (gần đúng, web)". Chỉ nhập vị trí gần đúng (đầu ngõ, đoạn đường), không nhập đúng nóc nhà. Tòa không có tọa độ thì không hiện trên bản đồ. Nền bản đồ: OpenStreetMap (miễn phí, có ghi nguồn).
+- Mỗi lần sửa `assets/style.css` hoặc `assets/app.js`: đổi số `?v=` ở 5 file HTML (ví dụ `?v=20261205` thành ngày sửa). Nếu không đổi, trình duyệt của khách có thể giữ bản cũ tới 10 phút, trang bị lệch giao diện.
 - Xem bố cục với dữ liệu minh họa: mở `bang-hang.html?demo` (đọc `data/minh-hoa.csv`).
 
 ## Sửa thông tin liên hệ
