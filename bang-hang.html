@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261205c">
+<link rel="stylesheet" href="assets/style.css?v=20261205d">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -56,8 +56,10 @@
   </div>
   <div class="chips" id="areaChips"></div>
   <div class="grid" id="grid"><div class="state">Đang tải bảng hàng…</div></div>
+  <nav class="pager" id="pager" aria-label="Trang bảng hàng"></nav>
 
   <h2 class="sec">So sánh nhanh<span class="dot">.</span></h2>
+  <p class="sec-note" id="tblNote">10 tòa đang chào có lợi suất gộp cao nhất.</p>
   <div class="tbl-hint">Vuốt ngang bảng để xem đủ cột →</div>
   <div class="tbl-wrap"><table class="tbl" id="tbl"></table></div>
 </main>
@@ -105,7 +107,32 @@
   const chips = document.getElementById("areaChips");
   chips.innerHTML = uniq("khuVuc").map(v => `<button class="chip" type="button" data-v="${esc(v)}" aria-pressed="false">${esc(v)} <span class="num">${ds.filter(s => s.khuVuc === v).length}</span></button>`).join("");
   chips.onclick = e => { const b = e.target.closest(".chip"); if (!b) return; fArea.value = fArea.value === b.dataset.v ? "" : b.dataset.v; render(); };
-  ["fArea", "fType", "fPrice", "fSort"].forEach(id => document.getElementById(id).onchange = render);
+  ["fArea", "fType", "fPrice", "fSort"].forEach(id => document.getElementById(id).onchange = () => { trang = 1; render(); });
+  chips.addEventListener("click", () => { trang = 1; }, true);
+
+  // Phân trang: 5 dòng × 3 thẻ = 15 tòa mỗi trang; số trang lưu trên URL để bấm "quay lại" từ trang chi tiết về đúng trang
+  const MOI_TRANG = 15, TOP_SS = 10;
+  const pager = document.getElementById("pager");
+  let trang = Math.max(1, parseInt(new URLSearchParams(location.search).get("trang"), 10) || 1);
+  pager.onclick = e => {
+    const b = e.target.closest("button[data-p]"); if (!b || b.disabled) return;
+    trang = +b.dataset.p; render();
+    grid.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  function veTrang(tong) {
+    const n = Math.ceil(tong / MOI_TRANG);
+    if (n <= 1) { pager.innerHTML = ""; return; }
+    const so = [];
+    for (let i = 1; i <= n; i++) if (i === 1 || i === n || Math.abs(i - trang) <= 1) so.push(i); else if (so[so.length - 1] !== "…") so.push("…");
+    pager.innerHTML = `<button type="button" data-p="${trang - 1}"${trang === 1 ? " disabled" : ""} aria-label="Trang trước">‹ Trước</button>` +
+      so.map(i => i === "…" ? '<span class="gap">…</span>' : `<button type="button" data-p="${i}"${i === trang ? ' aria-current="page"' : ""}>${i}</button>`).join("") +
+      `<button type="button" data-p="${trang + 1}"${trang === n ? " disabled" : ""} aria-label="Trang sau">Sau ›</button>`;
+  }
+  function ghiUrl() {
+    const u = new URL(location.href);
+    if (trang > 1) u.searchParams.set("trang", trang); else u.searchParams.delete("trang");
+    history.replaceState(null, "", u);
+  }
 
   function render() {
     const area = fArea.value, type = fType.value, pr = document.getElementById("fPrice").value, sort = document.getElementById("fSort").value;
@@ -116,10 +143,22 @@
     else if (sort === "price-desc") list.sort((a, b) => (b.giaSo || 0) - (a.giaSo || 0));
     list.sort((a, b) => dangBan(b) - dangBan(a));
     chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.v === area));
-    document.getElementById("count").textContent = list.length + " tòa";
-    grid.innerHTML = list.length ? list.map(card).join("") : '<div class="state">Chưa có tòa phù hợp bộ lọc. Nhắn Zalo để được gửi hàng chưa đăng.</div>';
+    const soTrang = Math.max(1, Math.ceil(list.length / MOI_TRANG));
+    if (trang > soTrang) trang = soTrang;
+    document.getElementById("count").textContent = list.length + " tòa" + (soTrang > 1 ? " · trang " + trang + "/" + soTrang : "");
+    const trangNay = list.slice((trang - 1) * MOI_TRANG, trang * MOI_TRANG);
+    grid.innerHTML = list.length ? trangNay.map(card).join("") : '<div class="state">Chưa có tòa phù hợp bộ lọc. Nhắn Zalo để được gửi hàng chưa đăng.</div>';
+    veTrang(list.length);
+    ghiUrl();
+
+    // So sánh nhanh: 10 tòa đang chào có lợi suất gộp cao nhất (theo bộ lọc khu vực, loại hình, giá đang chọn)
+    const top = list.filter(s => dangBan(s) && isFinite(s.loiSuatSo)).sort((a, b) => b.loiSuatSo - a.loiSuatSo).slice(0, TOP_SS);
+    const locGi = area || type || pr;
+    document.getElementById("tblNote").textContent = top.length
+      ? (top.length < TOP_SS ? top.length + " tòa" : "10 tòa") + " đang chào có lợi suất gộp cao nhất" + (locGi ? " trong bộ lọc đang chọn." : ".")
+      : "Chưa có tòa nào có số liệu lợi suất trong bộ lọc này.";
     document.getElementById("tbl").innerHTML = "<thead><tr><th>Mã</th><th>Vị trí</th><th>Loại hình</th><th class='r'>Phòng</th><th class='r'>DT đất</th><th class='r'>Giá</th><th class='r'>Doanh thu/tháng</th><th class='r'>Lợi suất gộp</th><th>Trạng thái</th></tr></thead><tbody>" +
-      list.map(s => `<tr><td><a href="toa-nha.html?ma=${encodeURIComponent(s.ma)}">${esc(s.ma)}</a></td><td>${esc(viTri(s))}</td><td>${esc(s.loai)}</td><td class="r num">${esc(s.phong || "–")}</td><td class="r num">${isFinite(s.dtDatSo) ? fmt(s.dtDatSo, 1) + " m²" : "–"}</td><td class="r num">${isFinite(s.giaSo) ? fmt(s.giaSo, 1) + " tỷ" : "–"}</td><td class="r num">${isFinite(s.doanhThuSo) ? fmt(s.doanhThuSo, 1) + " tr" : "–"}</td><td class="r num">${pct(s.loiSuatSo)}</td><td>${esc(nhanTrangThai(s))}</td></tr>`).join("") + "</tbody>";
+      top.map(s => `<tr><td><a href="toa-nha.html?ma=${encodeURIComponent(s.ma)}">${esc(s.ma)}</a></td><td>${esc(viTri(s))}</td><td>${esc(s.loai)}</td><td class="r num">${esc(s.phong || "–")}</td><td class="r num">${isFinite(s.dtDatSo) ? fmt(s.dtDatSo, 1) + " m²" : "–"}</td><td class="r num">${isFinite(s.giaSo) ? fmt(s.giaSo, 1) + " tỷ" : "–"}</td><td class="r num">${isFinite(s.doanhThuSo) ? fmt(s.doanhThuSo, 1) + " tr" : "–"}</td><td class="r num">${pct(s.loiSuatSo)}</td><td>${esc(nhanTrangThai(s))}</td></tr>`).join("") + "</tbody>";
   }
   function card(s) {
     const sold = !dangBan(s);
