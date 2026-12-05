@@ -62,6 +62,7 @@
   if (!window.L) { count.textContent = ""; list.innerHTML = '<div class="state">Chưa tải được bản đồ. Anh chị thử tải lại trang hoặc xem dạng danh sách.</div>'; return; }
 
   // Bản đồ nền màu kiểu địa hình (Esri World Topo, không cần khóa, phải ghi nguồn)
+  const hep = () => matchMedia("(max-width:860px)").matches;
   const map = L.map("map", { scrollWheelZoom: true, zoomControl: true }).setView([21.025, 105.81], 12);
   // Nếu máy chủ Esri lỗi thì tự chuyển sang OpenStreetMap, rồi máy chủ OSM Pháp
   const nguon = [
@@ -142,7 +143,13 @@
       .map(s => `<button type="button" data-ma="${esc(s.ma)}"><span class="c">${esc(s.ma)}</span><span>${esc(s.loai || "")}</span><span class="p num">${isFinite(s.giaSo) ? fmt(s.giaSo, 1) + " tỷ" : "Liên hệ"}</span><span class="s num">${[s.phong && s.phong + " phòng", isFinite(s.loiSuatSo) && pct(s.loiSuatSo) + "/năm"].filter(Boolean).join(" · ")}</span></button>`).join("")).join("")
       : '<div class="state">Chưa có tòa phù hợp bộ lọc.</div>';
     count.textContent = ds2.length + " tòa trên bản đồ";
-    if (!giuKhung && ds2.length) map.fitBounds(nhom.getBounds(), { padding: [40, 40], maxZoom: 15, animate: false });
+    // Điện thoại: lề nhỏ và cho phép phóng lẻ (11,75…) để vừa khít khu có tòa, không mở ra quá rộng.
+    // Sau đó trả về bước phóng nguyên, bấm +/- là về mức nét.
+    if (!giuKhung && ds2.length) {
+      map.options.zoomSnap = hep() ? 0.25 : 1;
+      map.fitBounds(nhom.getBounds(), { padding: hep() ? [14, 14] : [40, 40], maxZoom: 15, animate: false });
+      map.options.zoomSnap = 1;
+    }
   }
 
   function mo(ma) {
