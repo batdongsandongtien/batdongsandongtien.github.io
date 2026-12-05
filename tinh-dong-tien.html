@@ -24,21 +24,21 @@
    ========================================================= */
 :root{
   --navy:#3f3c3a; --navy-2:#33302e; --gold:#3f3c3a; --gold-soft:#e9e4dc; --red:#e8302a;
-  --bg:#f3f0eb; --card:#faf8f4; --ink:#1a1a18; --muted:#6b6862; --line:#ddd8cf;
+  --bg:#ece8e1; --card:#f7f5f1; --ink:#141412; --muted:#55524c; --line:#cfc8bc;
   --good:#2f6b4a; --good-bg:#e4eee7; --warn:#9a5d12; --warn-bg:#f6ead8; --bad:#a8322a; --bad-bg:#f6e1de;
-  --input:#ffffff;
+  --input:#fcfbf8;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --navy:#2a2827; --navy-2:#222120; --gold:#b3ada4; --red:#ec4a3f;
-    --bg:#181816; --card:#21201e; --ink:#f1efe8; --muted:#8f8b83; --line:#35332f;
+    --bg:#181816; --card:#21201e; --ink:#f1efe8; --muted:#aaa59c; --line:#423f3a;
     --gold-soft:#2b2926; --input:#2b2926;
     --good-bg:#16352a; --warn-bg:#3a2c16; --bad-bg:#3d1e1c; --good:#5fd08f; --warn:#f0b35a; --bad:#ff8a80;
   }
 }
 :root[data-theme="dark"]{
   --navy:#2a2827; --navy-2:#222120; --gold:#b3ada4; --red:#ec4a3f;
-  --bg:#181816; --card:#21201e; --ink:#f1efe8; --muted:#8f8b83; --line:#35332f;
+  --bg:#181816; --card:#21201e; --ink:#f1efe8; --muted:#aaa59c; --line:#423f3a;
   --gold-soft:#2b2926; --input:#2b2926;
   --good-bg:#16352a; --warn-bg:#3a2c16; --bad-bg:#3d1e1c; --good:#5fd08f; --warn:#f0b35a; --bad:#ff8a80;
 }
@@ -50,17 +50,17 @@
 @font-face{font-family:"So Sans";src:url(assets/fonts/so-sans-600.woff2) format("woff2");font-weight:600 900;unicode-range:U+0025,U+002B-002F,U+0030-0039,U+2212}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"So Sans","Be Vietnam Pro","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-weight:300;font-size:15px;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"So Sans","Be Vietnam Pro","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-weight:400;font-size:15px;line-height:1.55}
 .wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
 .sheet{background:var(--card);border-radius:4px;border:1px solid var(--line);overflow:hidden}
 
 /* Header phiếu */
 .head{background:var(--navy);color:#fff;padding:26px 24px 22px;position:relative}
-.brand{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;opacity:.9}
-.brand b{color:#dde2ea;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.brand{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#e6e1d9}
+.brand b{color:#f5f2ed;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
 .head h1{margin:14px 0 6px;font-family:"So Serif","Bodoni Moda",serif;text-wrap:balance;font-size:clamp(24px,4.6vw,34px);line-height:1.2;font-weight:400;letter-spacing:.01em}
-.head p{margin:0;opacity:.85;max-width:560px}
-.stamp{display:inline-block;margin-top:14px;border:1px solid rgba(252,253,245,.4);color:#dde2ea;border-radius:2px;padding:3px 12px;font-size:12px;font-weight:600;letter-spacing:.04em}
+.head p{margin:0;color:#e6e1d9;max-width:560px}
+.stamp{display:inline-block;margin-top:14px;border:1px solid rgba(252,253,245,.4);color:#f5f2ed;border-radius:2px;padding:3px 12px;font-size:12px;font-weight:600;letter-spacing:.04em}
 
 /* Section */
 .sec{padding:22px 24px;border-top:1px solid var(--line)}
@@ -127,20 +127,20 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 /* Liên hệ / CTA */
 .cta{background:var(--navy);color:#fff}
 .cta h2{color:#fff}
-.cta label{color:#dde2ea}
+.cta label{color:#e6e1d9}
 .cta input,.cta select{background:#fff;color:#1d1d1b;border-color:transparent}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .btn{flex:1 1 200px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:2px;border:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;padding:0 16px}
 .btn.gold{background:var(--red);color:#fff}
 .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
 .btn:hover{filter:brightness(1.06)}
-.note{font-size:12px;color:#dde2ea;margin-top:12px}
+.note{font-size:12.5px;color:#e6e1d9;margin-top:12px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#111a;backdrop-filter:blur(6px);background:rgba(17,26,40,.92);color:#fff;padding:10px 16px;border-radius:2px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .foot{padding:16px 24px 22px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
 .err{color:var(--bad);font-size:12.5px;margin-top:6px;display:none}
 .cta .err{color:#ffb4ab}
-.consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13px;font-weight:400;line-height:1.45;color:#dfe6f2;cursor:pointer}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13px;font-weight:400;line-height:1.45;color:#e6e1d9;cursor:pointer}
 .consent input{flex:none;width:20px;height:20px;min-height:0;margin:1px 0 0;accent-color:var(--gold)}
 
 @media (max-width:620px){
@@ -155,14 +155,49 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
   .rooms th:nth-child(5){width:30px!important}
   .rooms .del{width:30px}
 }
+.print-only{display:none}
+/* Bản in / Lưu PDF: luôn nền trắng chữ đen (kể cả khi máy đang chế độ tối), gọn trong 2–3 trang A4,
+   không in thanh menu dính đầu trang, không để khoảng trắng lớn giữa các phần */
+@page{size:A4;margin:12mm 12mm 14mm}
 @media print{
-  body{background:#fff}
+  :root,:root[data-theme="dark"],:root:not([data-theme="light"]){
+    --bg:#fff; --card:#fff; --ink:#111; --muted:#444; --line:#bdb6aa; --gold-soft:#f1eee8; --input:#fff;
+    --navy:#111; --navy-2:#111; --gold:#111;
+    --good:#1f5a3a; --good-bg:#e1eee5; --warn:#7a4708; --warn-bg:#f6e8d2; --bad:#9a241c; --bad-bg:#f6dfdb;
+  }
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff!important;color:#111;font-size:12.5px;line-height:1.45}
+  .sitebar,.add,.del,.btns,.cta .note,#contactFields,#consentBox,.toast,.err,#prefillNote,.cta-lead,.fab,#footContact{display:none!important}
   .wrap{padding:0;max-width:none}
-  .sheet{box-shadow:none;border-radius:0}
-  .add,.del,.btns,.cta .note,#contactFields,#consentBox,.toast{display:none!important}
-  .sec{break-inside:avoid}
-  .cta{background:#fff;color:#000}
-  .cta h2{color:#000}
+  .sheet{border:0;border-radius:0;overflow:visible}
+  .head{background:#fff;color:#111;padding:0 0 10px;border-bottom:2px solid #111}
+  .brand,.brand b,.head p,.stamp{color:#111;opacity:1}
+  .brand span{color:#444}
+  .head h1{font-size:24px;margin:8px 0 4px}
+  .head p{display:none}
+  .stamp{margin-top:6px;border-color:#111;padding:2px 10px;font-size:10.5px}
+  .print-only{display:block}
+  .sec{padding:12px 0;border-top:1px solid #bdb6aa;break-inside:auto}
+  .sec h2{font-size:17px;margin:0 0 8px;break-after:avoid}
+  .hint{margin:-4px 0 8px;font-size:11.5px}
+  .grid{gap:6px 14px}
+  label{font-size:11.5px;color:#444;margin-bottom:2px}
+  input,select{min-height:0;padding:5px 9px;border-color:#bdb6aa;color:#111;background:#fff}
+  input::placeholder{color:transparent}
+  .unit{bottom:6px;font-size:11.5px;color:#444}
+  .grid>div,.rooms tr,.total,.kpis,.row,.sens tr,.legend{break-inside:avoid}
+  .rooms{border-spacing:0 4px}
+  .result{background:#fff}
+  .kpi{padding:8px}
+  .kpi .v{font-size:24px}
+  .rows{margin-top:10px}
+  .row{padding:6px 10px}
+  .sens th,.sens td{padding:5px 4px}
+  .sens th{background:#f1eee8;color:#111;border-color:#bdb6aa}
+  .cta{background:#fff;color:#111;padding-bottom:4px}
+  .cta h2{color:#111}
+  .foot{padding:8px 0 0;color:#444;font-size:11px}
+  .toggle input{accent-color:#111}
 }
 .sitebar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .sitebar .in{max-width:860px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -193,6 +228,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
     <p>Nhập vài thông số, phiếu tự tính lợi suất, dòng tiền và số năm hoàn vốn của tòa nhà. Miễn phí, mất khoảng 2 phút.</p>
     <span class="stamp">CĂN HỘ DỊCH VỤ · VĂN PHÒNG · NHÀ CHO THUÊ</span>
     <div id="prefillNote"></div>
+    <div class="print-only" id="printMeta" style="margin-top:6px;font-size:11.5px;color:#444"></div>
   </header>
 
   <section class="sec">
@@ -259,7 +295,8 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 
   <section class="sec cta">
     <h2><span class="num">7</span>Nhận tư vấn miễn phí</h2>
-    <p style="margin:-6px 0 14px;color:#dde2ea">Gửi phiếu này cho chuyên viên để được định giá, tìm khách mua hoặc tìm tòa phù hợp.</p>
+    <p class="print-only" id="printContact" style="margin:0"></p>
+    <p class="cta-lead" style="margin:-6px 0 14px;color:#e6e1d9">Gửi phiếu này cho chuyên viên để được định giá, tìm khách mua hoặc tìm tòa phù hợp.</p>
     <div class="grid" id="contactFields">
       <div><label for="cName">Họ tên</label><input id="cName" autocomplete="name" placeholder="Nguyễn Văn A"></div>
       <div><label for="cPhone">Số điện thoại</label><input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx"></div>
@@ -275,8 +312,8 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
     <label class="consent" id="consentBox"><input type="checkbox" id="consent"><span>Tôi đồng ý cung cấp họ tên, số điện thoại và thông tin trong phiếu này cho <b id="consentBrand">Minh Trí Group</b> để được liên hệ tư vấn. Thông tin chỉ dùng cho mục đích tư vấn, không chia sẻ cho bên thứ ba.</span></label>
     <div class="err" id="err">Vui lòng nhập họ tên và số điện thoại để chuyên viên liên hệ lại.</div>
     <div class="btns">
-      <button class="btn gold" id="sendZalo" type="button">Gửi phiếu qua Zalo</button>
-      <a class="btn ghost" id="callBtn" href="#" target="_blank" rel="noopener">Gọi ngay</a>
+      <a class="btn gold" id="sendZalo" href="#" target="_blank" rel="noopener">Gửi phiếu qua Zalo</a>
+      <a class="btn ghost" id="callBtn" href="#">Gọi ngay</a>
       <button class="btn ghost" id="printBtn" type="button">Lưu phiếu PDF</button>
     </div>
     <p class="note">Bấm "Gửi phiếu qua Zalo": nội dung phiếu được sao chép sẵn, Zalo mở ra, anh/chị chỉ cần dán (giữ ngón tay → Dán) và gửi.</p>
@@ -434,6 +471,9 @@ function applyContact() {
   const phone = LIEN_HE.dienThoai.replace(/\D/g, "");
   if (phone) $("callBtn").href = "tel:" + phone;
   else $("callBtn").style.display = "none";
+  const z = LIEN_HE.zalo.replace(/\D/g, "");
+  if (z) $("sendZalo").href = "https://zalo.me/" + z;
+  $("printContact").textContent = "Liên hệ " + [LIEN_HE.nguoiPhuTrach, LIEN_HE.thuongHieu].filter(Boolean).join(" · ") + (phone ? " · Điện thoại/Zalo: " + phone.replace(/(\d{4})(\d{3})(\d{3})/, "$1 $2 $3") : "") + " để được định giá, tìm khách mua hoặc tìm tòa phù hợp.";
 }
 applyContact();
 
@@ -459,24 +499,37 @@ Hoàn vốn: ${isFinite(d.pay) ? fmt(d.pay, 1) + " năm" : "không hoàn vốn"}
   return s;
 }
 
-$("sendZalo").onclick = async () => {
-  if (!$("cName").value.trim() || !$("cPhone").value.trim()) { $("err").textContent = "Vui lòng nhập họ tên và số điện thoại để chuyên viên liên hệ lại."; $("err").style.display = "block"; $("cName").focus(); return; }
-  if (!$("consent").checked) { $("err").textContent = "Vui lòng tick ô đồng ý để gửi phiếu cho chuyên viên."; $("err").style.display = "block"; $("consent").focus(); return; }
-  $("err").style.display = "none";
-  const text = summary();
-  let copied = false;
-  try { await navigator.clipboard.writeText(text); copied = true; } catch (e) {
-    try { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); copied = document.execCommand("copy"); ta.remove(); } catch (e2) {}
-  }
-  const z = LIEN_HE.zalo.replace(/\D/g, "");
-  if (!z) { toast(copied ? "Đã sao chép nội dung phiếu. (Chưa cài số Zalo nhận phiếu)" : "Chưa cài số Zalo nhận phiếu"); return; }
-  toast(copied ? "Đã sao chép phiếu. Mở Zalo, dán vào và gửi." : "Mở Zalo… vui lòng chụp màn hình phiếu để gửi.");
-  setTimeout(() => {
-    const url = "https://zalo.me/" + z;
-    const w = window.open(url, "_blank", "noopener");
-    if (!w) { try { window.top.location.href = url; } catch (e) { location.href = url; } }
-  }, 600);
+// Sao chép đồng bộ ngay trong cú bấm (trước khi Zalo mở ra làm trang mất focus)
+function copyText(text) {
+  let ok = false;
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    ok = document.execCommand("copy"); ta.remove();
+  } catch (e) {}
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(() => {});
+  return ok || !!(navigator.clipboard && navigator.clipboard.writeText);
+}
+$("sendZalo").onclick = e => {
+  const err = $("err");
+  if (!$("cName").value.trim() || !$("cPhone").value.trim()) { e.preventDefault(); err.textContent = "Vui lòng nhập họ tên và số điện thoại để chuyên viên liên hệ lại."; err.style.display = "block"; $("cName").focus(); return; }
+  if (!$("consent").checked) { e.preventDefault(); err.textContent = "Vui lòng tick ô đồng ý để gửi phiếu cho chuyên viên."; err.style.display = "block"; $("consent").focus(); return; }
+  err.style.display = "none";
+  if (!LIEN_HE.zalo.replace(/\D/g, "")) { e.preventDefault(); toast("Chưa cài số Zalo nhận phiếu"); return; }
+  const copied = copyText(summary());
+  toast(copied ? "Đã sao chép phiếu. Trong Zalo, dán vào ô chat rồi bấm Gửi." : "Không sao chép được, anh/chị chụp màn hình phiếu để gửi qua Zalo.");
+  // Không chặn: trình duyệt mở link zalo.me (điện thoại: mở thẳng ứng dụng Zalo)
 };
+// Tên file PDF gợi ý theo tên tòa; ghi ngày lập phiếu trên bản in
+function truocKhiIn() {
+  window._title = document.title;
+  const ten = $("name").value.trim();
+  document.title = "Phieu dong tien" + (ten ? " - " + ten.split("·")[0].trim() : "") + " - " + LIEN_HE.thuongHieu;
+  $("printMeta").textContent = "Lập ngày " + new Date().toLocaleDateString("vi-VN") + (ten ? " · " + ten : "");
+}
+window.addEventListener("beforeprint", truocKhiIn);
+window.addEventListener("afterprint", () => { if (window._title) document.title = window._title; });
 $("printBtn").onclick = () => window.print();
 </script>
 </body>

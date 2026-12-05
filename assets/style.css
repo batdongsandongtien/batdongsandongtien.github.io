@@ -6,26 +6,26 @@
 @font-face{font-family:"So Sans";src:url(fonts/so-sans-500.woff2) format("woff2");font-weight:500;unicode-range:U+0025,U+002B-002F,U+0030-0039,U+2212}
 @font-face{font-family:"So Sans";src:url(fonts/so-sans-600.woff2) format("woff2");font-weight:600 900;unicode-range:U+0025,U+002B-002F,U+0030-0039,U+2212}
 :root{
-  --bg:#f3f0eb; --surface:#faf8f4; --surface-2:#e9e4dc; --ink:#1a1a18; --ink-2:#45433f; --muted:#6b6862;
-  --line:#ddd8cf; --dark:#3f3c3a; --dark-2:#33302e; --accent:#e8302a; --accent-ink:#ffffff;
-  --on-dark:#f3f0eb; --on-dark-2:#dcd7cf; --on-dark-3:#b3ada4; --dark-line:rgba(243,240,235,.18);
+  --bg:#ece8e1; --surface:#f7f5f1; --surface-2:#e2ddd4; --ink:#141412; --ink-2:#33312d; --muted:#55524c;
+  --line:#cfc8bc; --dark:#3f3c3a; --dark-2:#33302e; --accent:#e8302a; --accent-ink:#ffffff;
+  --on-dark:#f5f2ed; --on-dark-2:#e6e1d9; --on-dark-3:#cbc5bb; --dark-line:rgba(243,240,235,.18);
   --ok:#2f6b4a; --ok-bg:#e4eee7;
   --serif:"So Serif","Bodoni Moda","Times New Roman",serif; --sans:"So Sans","Be Vietnam Pro","Helvetica Neue",Arial,system-ui,sans-serif;
   --r:2px; --wrap:1180px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#181816; --surface:#21201e; --surface-2:#2b2926; --ink:#f1efe8; --ink-2:#c9c5bc; --muted:#8f8b83;
-    --line:#35332f; --dark:#2a2827; --dark-2:#222120; --accent:#ec4a3f; --ok:#7cc49a; --ok-bg:#1d2b23;
+    --bg:#181816; --surface:#21201e; --surface-2:#2b2926; --ink:#f1efe8; --ink-2:#d8d4cb; --muted:#aaa59c;
+    --line:#423f3a; --dark:#2a2827; --dark-2:#222120; --accent:#ec4a3f; --ok:#7cc49a; --ok-bg:#1d2b23;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#181816; --surface:#21201e; --surface-2:#2b2926; --ink:#f1efe8; --ink-2:#c9c5bc; --muted:#8f8b83;
-  --line:#35332f; --dark:#2a2827; --dark-2:#222120; --accent:#ec4a3f; --ok:#7cc49a; --ok-bg:#1d2b23;
+  --bg:#181816; --surface:#21201e; --surface-2:#2b2926; --ink:#f1efe8; --ink-2:#d8d4cb; --muted:#aaa59c;
+  --line:#423f3a; --dark:#2a2827; --dark-2:#222120; --accent:#ec4a3f; --ok:#7cc49a; --ok-bg:#1d2b23;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.6 var(--sans)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.65 var(--sans)}
 a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 16px}
@@ -228,7 +228,7 @@ h2.sec{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;line-heig
 /* Khung thông tin khi bấm vào nhãn */
 .leaflet-popup-content-wrapper{border-radius:var(--r);padding:0;overflow:hidden;background:var(--surface);color:var(--ink)}
 .leaflet-popup-tip{background:var(--surface)}
-.leaflet-popup-content{margin:0;width:270px!important;font:300 13.5px/1.5 var(--sans)}
+.leaflet-popup-content{margin:0;width:270px!important;font:400 13.5px/1.5 var(--sans)}
 .pp .ph{aspect-ratio:4/3}
 /* Điện thoại: ảnh trong khung thấp hơn để cả khung nằm gọn trong bản đồ */
 @media (max-width:860px){.pp .ph{aspect-ratio:16/10}}
