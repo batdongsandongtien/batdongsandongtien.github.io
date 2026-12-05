@@ -203,6 +203,9 @@ h2.sec{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;line-heig
 .map-list .p{text-align:right;font-weight:600}
 .map-list .s{grid-column:2/4;color:var(--muted);font-size:12.5px}
 #map{width:100%;height:100%;background:var(--surface-2)}
+/* Nền bản đồ xám, trầm, hợp tông trang */
+#map .leaflet-tile-pane{filter:grayscale(1) contrast(.92) brightness(1.04)}
+@media (prefers-color-scheme: dark){#map .leaflet-tile-pane{filter:grayscale(1) invert(.92) contrast(.85) brightness(.9)}}
 @media (max-width:860px){
   .map-wrap{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto;min-height:0}
   .map-list{border-right:0;border-top:1px solid var(--line);order:2;max-height:none}
@@ -213,6 +216,9 @@ h2.sec{font-family:var(--serif);font-weight:400;letter-spacing:-.005em;line-heig
 .pin::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#1a1a18}
 .pin.on{background:var(--accent)}
 .pin.on::after{border-top-color:var(--accent)}
+/* Nhìn rộng: nhãn thành chấm tròn */
+#map.z-xa .pin{width:14px;height:14px;padding:0;font-size:0;border-radius:50%;border:2px solid #fff;transform:translate(-50%,50%)}
+#map.z-xa .pin::after{display:none}
 /* Khung thông tin khi bấm vào nhãn */
 .leaflet-popup-content-wrapper{border-radius:var(--r);padding:0;overflow:hidden;background:var(--surface);color:var(--ink)}
 .leaflet-popup-tip{background:var(--surface)}
