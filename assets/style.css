@@ -6,8 +6,8 @@
 @font-face{font-family:"So Sans";src:url(fonts/so-sans-500.woff2) format("woff2");font-weight:500;unicode-range:U+0025,U+002B-002F,U+0030-0039,U+2212}
 @font-face{font-family:"So Sans";src:url(fonts/so-sans-600.woff2) format("woff2");font-weight:600 900;unicode-range:U+0025,U+002B-002F,U+0030-0039,U+2212}
 :root{
-  --bg:#fbfbf9; --surface:#fdfdfb; --surface-2:#f1f0ec; --ink:#1a1a18; --ink-2:#3d3b38; --muted:#5f5c57;
-  --line:#e6e4df; --dark:#3f3c3a; --dark-2:#33302e; --accent:#e8302a; --accent-ink:#ffffff;
+  --bg:#fdfdfc; --surface:#ffffff; --surface-2:#f3f2ef; --ink:#111110; --ink-2:#2e2c2a; --muted:#4f4d49;
+  --line:#e4e2dd; --dark:#3f3c3a; --dark-2:#33302e; --accent:#e8302a; --accent-ink:#ffffff;
   --on-dark:#f3f0eb; --on-dark-2:#dcd7cf; --on-dark-3:#b3ada4; --dark-line:rgba(243,240,235,.18);
   --ok:#2f6b4a; --ok-bg:#e4eee7;
   --serif:"So Serif","Bodoni Moda","Times New Roman",serif; --sans:"So Sans","Be Vietnam Pro","Helvetica Neue",Arial,system-ui,sans-serif;

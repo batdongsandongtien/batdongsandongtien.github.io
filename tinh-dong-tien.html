@@ -23,10 +23,10 @@
    CẤU HÌNH NHANH: sửa thông tin liên hệ ở cuối file (const LIEN_HE)
    ========================================================= */
 :root{
-  --navy:#3f3c3a; --navy-2:#33302e; --gold:#3f3c3a; --gold-soft:#f1f0ec; --red:#e8302a;
-  --bg:#fbfbf9; --card:#fdfdfb; --ink:#1a1a18; --muted:#5f5c57; --line:#e2dfd9;
+  --navy:#3f3c3a; --navy-2:#33302e; --gold:#3f3c3a; --gold-soft:#f3f2ef; --red:#e8302a;
+  --bg:#fdfdfc; --card:#ffffff; --ink:#111110; --muted:#4f4d49; --line:#e2dfd9;
   --good:#2f6b4a; --good-bg:#e4eee7; --warn:#9a5d12; --warn-bg:#f6ead8; --bad:#a8322a; --bad-bg:#f6e1de;
-  --input:#f6f5f2; --input-line:#d4d1ca;
+  --input:#f5f4f1; --input-line:#d4d1ca;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -156,13 +156,18 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
   .rooms .del{width:30px}
 }
 @media print{
-  body{background:#fff}
+  @page{margin:0}
+  body{background:#fff;padding:12mm 12mm 16mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .sitebar{display:none!important}
+  .head,.sens th,.sens td,.tag,.total,.result,.row.hl,.kpi,input,select{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .printmark{display:block!important;position:fixed;left:0;right:0;bottom:6mm;text-align:center;font-size:10px;letter-spacing:.06em;color:#4f4d49}
   .wrap{padding:0;max-width:none}
   .sheet{box-shadow:none;border-radius:0}
   .add,.del,.btns,.cta .note,#contactFields,#consentBox,.toast{display:none!important}
   .sec{break-inside:avoid}
   .cta{background:#fff;color:#000}
   .cta h2{color:#000}
+  .cta p,.cta .hint{color:#4f4d49!important;opacity:1}
 }
 .sitebar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .sitebar .in{max-width:860px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -288,6 +293,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
   </footer>
 </div>
 </div>
+<div class="printmark" hidden>Minh Trí Group © 2026</div>
 <div class="toast" id="toast"></div>
 
 <script src="assets/config.js"></script>
