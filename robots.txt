@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://batdongsandongtien.github.io/sitemap.xml
