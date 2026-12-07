@@ -3,7 +3,7 @@
    ========================================================= */
 window.CAU_HINH = {
   thuongHieu: "Minh Trí Group",
-  khauHieu: "Bất động sản dòng tiền",
+  khauHieu: "Dòng tiền thực nhận, tính trước khi mua",
   chuyenVien: "Khôi Trần",
   dienThoai: "0393222964",
   zalo: "0393222964",
