@@ -263,7 +263,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
       <div class="field has-unit"><label for="fixed">Chi phí cố định: điện nước chung, vệ sinh, quản lý, internet, PCCC…</label><input id="fixed" type="number" inputmode="decimal" placeholder="Nhập theo thực tế"><span class="unit">tr/tháng</span></div>
       <div class="field has-unit"><label for="maint">Bảo trì, sửa chữa</label><input id="maint" type="number" inputmode="decimal" placeholder="Nhập theo thực tế"><span class="unit">% DT</span></div>
       <div class="field has-unit"><label for="tax">Thuế cho thuê</label><input id="tax" type="number" inputmode="decimal" value="10"><span class="unit">% DT</span></div>
-      <div class="field has-unit"><label for="target">Lợi suất ròng mong muốn</label><input id="target" type="number" inputmode="decimal" step="0.1" value="6"><span class="unit">%/năm</span></div>
+      <div class="field has-unit"><label for="target">Lợi suất mong muốn</label><input id="target" type="number" inputmode="decimal" step="0.1" value="6"><span class="unit">%/năm</span></div>
     </div>
   </section>
 
@@ -282,16 +282,16 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
   <section class="sec result" aria-live="polite">
     <h2><span class="num">5</span>Kết quả đánh giá</h2>
     <div class="kpis">
-      <div class="kpi main"><div class="k">Lợi suất ròng / năm</div><div class="v" id="kNet">–</div><div class="s" id="kNetTag"></div></div>
+      <div class="kpi main"><div class="k" id="kNetLabel">Lợi suất ròng / năm</div><div class="v" id="kNet">–</div><div class="s" id="kNetTag"></div></div>
       <div class="kpi"><div class="k" id="kCfLabel">Dòng tiền ròng / tháng</div><div class="v" id="kCf">–</div><div class="s" id="kCfSub">triệu đồng</div></div>
-      <div class="kpi"><div class="k">Hoàn vốn</div><div class="v" id="kPay">–</div><div class="s">năm</div></div>
+      <div class="kpi"><div class="k">Hoàn vốn</div><div class="v" id="kPay">–</div><div class="s" id="kPaySub">năm</div></div>
     </div>
     <div class="rows" id="detail"></div>
   </section>
 
   <section class="sec">
     <h2><span class="num">6</span>Nếu thị trường thay đổi?</h2>
-    <p class="hint">Lợi suất ròng khi tỷ lệ lấp đầy và giá thuê thay đổi.</p>
+    <p class="hint" id="sensHint">Lợi suất ròng khi tỷ lệ lấp đầy và giá thuê thay đổi.</p>
     <div style="overflow-x:auto"><table class="sens" id="sens"></table></div>
     <div class="legend"><span><i style="background:var(--good-bg);border:1px solid var(--good)"></i>Đạt mức mong muốn</span><span><i style="background:var(--warn-bg);border:1px solid var(--warn)"></i>Dưới mức mong muốn</span><span><i style="background:var(--bad-bg);border:1px solid var(--bad)"></i>Lỗ</span></div>
   </section>
@@ -402,49 +402,66 @@ function calc() {
   const Rm = M * occ + other, Ry = Rm * 12;
   const costY = (F + Rm * p) * 12;
   const NOI = Ry - costY;
-  const gross = Ry / V, net = NOI / V, pay = NOI > 0 ? V / NOI : NaN;
-  const be = M > 0 ? Math.max(0, (F / (1 - p) - other) / M) : NaN;
-  const maxPrice = target > 0 ? Math.max(0, (NOI / target - reno) / (1 + fee) / 1000) : NaN;
+  const gross = Ry / V, net = NOI / V;
 
+  // Vay: trả góp đều gốc + lãi hằng tháng trên số tiền vay = tỷ lệ vay × giá mua
   const loan = $("useLoan").checked;
   const L = loan ? price * 1000 * num("ltv") / 100 : 0;
   const r = num("rate") / 100 / 12, nper = num("term") * 12;
   const pmt = L > 0 && nper > 0 ? (r > 0 ? L * r / (1 - Math.pow(1 + r, -nper)) : L / nper) : 0;
+  const lev = L > 0 && pmt > 0;          // có khoản vay thật sự
   const debtY = pmt * 12;
   let int1 = 0, bal = L;
   for (let i = 0; i < 12 && i < nper; i++) { const it = bal * r; int1 += it; bal -= (pmt - it); }
   const equity = V - L, cfY = NOI - debtY;
   const coc = cfY / equity, dscr = debtY > 0 ? NOI / debtY : NaN;
 
+  // Chỉ số chính: không vay → tính trên tổng vốn; có vay → tính trên vốn tự có, sau khi trả nợ
+  const main = lev ? coc : net;
+  const pay = lev ? (cfY > 0 ? equity / cfY : NaN) : (NOI > 0 ? V / NOI : NaN);
+  // Lấp đầy tối thiểu: đủ bù chi phí vận hành (và trả góp nếu có vay)
+  const be = M > 0 ? Math.max(0, ((F + debtY / 12) / (1 - p) - other) / M) : NaN;
+  // Giá mua tối đa để đạt lợi suất mong muốn (có vay: trên vốn tự có, khoản vay tăng theo giá)
+  const ltv = lev ? L / (price * 1000) : 0, k = lev ? debtY / L : 0;
+  const maxPrice = target > 0 ? Math.max(0, (NOI - target * reno) / (1000 * (k * ltv + target * (1 + fee - ltv)))) : NaN;
+
   // KPI
-  $("kNet").textContent = V > 0 ? pct(net) : "–";
+  $("kNetLabel").textContent = lev ? "Lợi suất trên vốn tự có / năm" : "Lợi suất ròng / năm";
+  $("kNet").textContent = V > 0 && equity > 0 ? pct(main) : "–";
   const tg = $("kNetTag");
-  if (!(V > 0) || !isFinite(net)) tg.innerHTML = "";
-  else if (net < 0) tg.innerHTML = '<span class="tag bad">Đang lỗ</span>';
-  else if (net >= target) tg.innerHTML = '<span class="tag good">Đạt mức mong muốn</span>';
+  if (!(V > 0) || !(equity > 0) || !isFinite(main)) tg.innerHTML = "";
+  else if (main < 0) tg.innerHTML = lev ? '<span class="tag bad">Âm dòng tiền</span>' : '<span class="tag bad">Đang lỗ</span>';
+  else if (main >= target) tg.innerHTML = '<span class="tag good">Đạt mức mong muốn</span>';
   else tg.innerHTML = '<span class="tag warn">Dưới mức mong muốn</span>';
-  $("kCfLabel").textContent = loan && L > 0 ? "Dòng tiền / tháng sau trả nợ" : "Thu nhập ròng / tháng";
+  $("kCfLabel").textContent = lev ? "Dòng tiền / tháng sau trả nợ" : "Thu nhập ròng / tháng";
   $("kCf").textContent = fmt(cfY / 12, 1);
   $("kCf").style.color = cfY < 0 ? "var(--bad)" : "";
   $("kPay").textContent = isFinite(pay) ? fmt(pay, 1) : "Không";
+  $("kPaySub").textContent = lev ? "năm, thu hồi vốn tự có" : "năm";
 
+  const beTxt = pct(be, 1) + (be > 1 ? ' <span class="tag bad">Không đạt được</span>' : "");
   const rows = [
     ["Tổng vốn đầu tư", fmt(V) + " tr"],
     ["Doanh thu thực tế / tháng", fmt(Rm, 1) + " tr"],
     ["Chi phí vận hành / tháng", fmt(costY / 12, 1) + " tr"],
     ["Thu nhập ròng (NOI) / năm", fmt(NOI) + " tr", 1],
     ["Lợi suất gộp", pct(gross)],
-    ["Lấp đầy tối thiểu để không lỗ", pct(be, 1)],
-    ["Giá mua tối đa để đạt " + pct(target, 1), fmt(maxPrice, 1) + " tỷ", 1],
   ];
-  if (loan && L > 0) rows.push(
+  if (lev) rows.push(
+    ["Lợi suất ròng trên tổng vốn (chưa tính vay)", pct(net)],
     ["Số tiền vay", fmt(L) + " tr"],
     ["Trả góp gốc + lãi / tháng", fmt(pmt, 1) + " tr"],
+    ["Tiền lãi năm đầu", fmt(int1) + " tr"],
     ["Vốn tự có cần bỏ ra", fmt(equity) + " tr"],
     ["Dòng tiền / năm sau trả nợ", fmt(cfY) + " tr", 1],
-    ["Lợi suất tiền mặt trên vốn tự có", pct(coc)],
     ["Lợi suất trên vốn tự có (tính cả gốc đã trả)", pct((cfY + debtY - int1) / equity)],
-    ["Hệ số trả nợ DSCR", isFinite(dscr) ? fmt(dscr, 2) + (dscr < 1 ? ' <span class="tag bad">Không đủ trả nợ</span>' : dscr < 1.2 ? ' <span class="tag warn">Sát ngưỡng</span>' : ' <span class="tag good">An toàn</span>') : "–"]
+    ["Hệ số trả nợ DSCR", isFinite(dscr) ? fmt(dscr, 2) + (dscr < 1 ? ' <span class="tag bad">Không đủ trả nợ</span>' : dscr < 1.2 ? ' <span class="tag warn">Sát ngưỡng</span>' : ' <span class="tag good">An toàn</span>') : "–"],
+    ["Lấp đầy tối thiểu để đủ trả nợ", beTxt],
+    ["Giá mua tối đa để đạt " + pct(target, 1) + " trên vốn tự có", fmt(maxPrice, 1) + " tỷ", 1]
+  );
+  else rows.push(
+    ["Lấp đầy tối thiểu để không lỗ", beTxt],
+    ["Giá mua tối đa để đạt " + pct(target, 1), fmt(maxPrice, 1) + " tỷ", 1]
   );
   $("detail").innerHTML = rows.map(([k, v, h]) => `<div class="row${h ? " hl" : ""}"><span>${k}</span><span>${v}</span></div>`).join("");
 
@@ -454,15 +471,16 @@ function calc() {
   occs.forEach(o => {
     h += `<tr><td>${Math.round(o * 100)}%</td>`;
     mods.forEach(m => {
-      const y = noiFor(M * (1 + m), o, other, F, p) / V;
+      const y = lev ? (noiFor(M * (1 + m), o, other, F, p) - debtY) / equity : noiFor(M * (1 + m), o, other, F, p) / V;
       const c = !isFinite(y) ? "" : y < 0 ? "bad" : y >= target ? "good" : "warn";
       h += `<td class="${c}">${V > 0 ? pct(y) : "–"}</td>`;
     });
     h += "</tr>";
   });
   $("sens").innerHTML = h;
+  $("sensHint").textContent = lev ? "Lợi suất trên vốn tự có, sau khi trả góp ngân hàng, khi tỷ lệ lấp đầy và giá thuê thay đổi." : "Lợi suất ròng khi tỷ lệ lấp đầy và giá thuê thay đổi.";
 
-  last = { price, rooms, M, occ, V, Rm, NOI, net, gross, pay, cfY, loan: loan && L > 0, L, equity, dscr };
+  last = { price, rooms, M, occ, V, Rm, NOI, net, gross, pay, cfY, loan: lev, L, pmt, equity, coc, dscr };
 }
 document.addEventListener("input", e => { if (!e.target.closest(".cta")) calc(); });
 calc();
@@ -499,8 +517,9 @@ ${roomLines}
 Doanh thu thực tế: ${fmt(d.Rm, 1)} tr/tháng
 NOI: ${fmt(d.NOI)} tr/năm
 Lợi suất gộp: ${pct(d.gross)} | Lợi suất ròng: ${pct(d.net)}
-Hoàn vốn: ${isFinite(d.pay) ? fmt(d.pay, 1) + " năm" : "không hoàn vốn"}`;
-  if (d.loan) s += `\nVay ${fmt(d.L)} tr | Dòng tiền sau trả nợ: ${fmt(d.cfY / 12, 1)} tr/tháng | DSCR ${fmt(d.dscr, 2)}`;
+Hoàn vốn${d.loan ? " (vốn tự có)" : ""}: ${isFinite(d.pay) ? fmt(d.pay, 1) + " năm" : "không hoàn vốn"}`;
+  if (d.loan) s += `\nVay ${fmt(d.L)} tr | Trả góp ${fmt(d.pmt, 1)} tr/tháng | Vốn tự có ${fmt(d.equity)} tr
+Dòng tiền sau trả nợ: ${fmt(d.cfY / 12, 1)} tr/tháng | Lợi suất trên vốn tự có: ${pct(d.coc)} | DSCR ${fmt(d.dscr, 2)}`;
   return s;
 }
 
