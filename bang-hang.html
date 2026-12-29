@@ -33,7 +33,7 @@
   <h1>Tòa nhà dòng tiền đang chào<span class="dot">.</span></h1>
   <p>Căn hộ dịch vụ, văn phòng cho thuê, nhà mặt phố và đất xây các mô hình này. Mỗi tòa có số phòng, doanh thu thuê hiện tại và lợi suất để anh chị so sánh nhanh.</p>
   <div class="stats">
-    <div class="stat"><b class="num" id="sCount">–</b><span>tòa đang chào</span></div>
+    <div class="stat"><b class="num" id="sCount">–</b><span>tòa đang chào bán, gồm cả hàng bán kín</span></div>
     <div class="stat"><b class="num" id="sMin">–</b><span>giá thấp nhất</span></div>
     <div class="stat"><b class="num" id="sYield">–</b><span>lợi suất gộp cao nhất/năm</span></div>
   </div>
@@ -91,7 +91,9 @@
   if (demo) document.getElementById("demoNote").innerHTML = '<div class="demo-note"><b>Dữ liệu minh họa</b> – chỉ để xem bố cục, không phải sản phẩm thật.</div>';
 
   const dang = ds.filter(dangBan);
-  document.getElementById("sCount").textContent = fmt(dang.length);
+  // Có tòa bán kín không đăng web nên hiện "100+" (sửa ở assets/config.js)
+  const toiThieu = demo ? 0 : (CAU_HINH.tongToaToiThieu || 0);
+  document.getElementById("sCount").textContent = dang.length > toiThieu ? fmt(dang.length) : fmt(toiThieu) + "+";
   const gias = dang.map(s => s.giaSo).filter(isFinite);
   document.getElementById("sMin").textContent = gias.length ? fmt(Math.min(...gias), 1) + " tỷ" : "–";
   const ys = dang.map(s => s.loiSuatSo).filter(isFinite);
@@ -146,7 +148,7 @@
     chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.v === area));
     const soTrang = Math.max(1, Math.ceil(list.length / MOI_TRANG));
     if (trang > soTrang) trang = soTrang;
-    document.getElementById("count").textContent = list.length + " tòa" + (soTrang > 1 ? " · trang " + trang + "/" + soTrang : "");
+    document.getElementById("count").textContent = list.length + " tòa đăng công khai" + (soTrang > 1 ? " · trang " + trang + "/" + soTrang : "");
     const trangNay = list.slice((trang - 1) * MOI_TRANG, trang * MOI_TRANG);
     grid.innerHTML = list.length ? trangNay.map(card).join("") : '<div class="state">Chưa có tòa phù hợp bộ lọc. Nhắn Zalo để được gửi hàng chưa đăng.</div>';
     veTrang(list.length);

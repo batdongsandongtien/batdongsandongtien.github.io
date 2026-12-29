@@ -9,7 +9,7 @@ Trang tĩnh (HTML/CSS/JS, không cần build), chạy trên GitHub Pages.
 | `gioi-thieu.html` | Chuyển hướng về trang mở đầu (giữ link cũ) |
 | `ban-do.html` | Bản đồ: mỗi tòa một nhãn mã ở vị trí gần đúng, bấm vào xem ảnh, giá, lợi suất; lọc khu vực / giá; `?ma=<Mã SP>` mở sẵn một tòa |
 | `toa-nha.html?ma=<Mã SP>` | Chi tiết một tòa: thông số, dòng tiền tự vận hành / cho thuê khoán, nút tự tính dòng tiền |
-| `tinh-dong-tien.html` | Công cụ tính dòng tiền tòa nhà (có thể mở kèm số liệu của một tòa) |
+| `tinh-dong-tien.html` | Công cụ tính dòng tiền tòa nhà (có thể mở kèm số liệu của một tòa). Nút "Gửi phiếu qua Zalo" lưu khách vào Google Form (`formPhieu` trong `assets/config.js`), xem ở tab "Khách phiếu dòng tiền" của sheet câu trả lời |
 
 ## Dữ liệu
 - Nguồn: Google Sheet **Bảng hàng web - Minh Trí Group (công khai)**, tab `Web` (ID trong `assets/config.js`).
