@@ -319,7 +319,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
       <a class="btn ghost" id="callBtn" href="#">Gọi ngay</a>
       <button class="btn ghost" id="printBtn" type="button">Lưu phiếu PDF</button>
     </div>
-    <p class="note">Bấm "Gửi phiếu qua Zalo": nội dung phiếu được sao chép sẵn, Zalo mở ra, anh/chị chỉ cần dán (giữ ngón tay → Dán) và gửi.</p>
+    <p class="note">Bấm "Gửi phiếu qua Zalo": họ tên, số điện thoại và nội dung phiếu được gửi cho chuyên viên để liên hệ lại. Phiếu cũng được sao chép sẵn và Zalo mở ra; muốn trao đổi ngay, anh/chị dán (giữ ngón tay → Dán) rồi gửi.</p>
   </section>
 
   <footer class="foot">
@@ -535,14 +535,41 @@ function copyText(text) {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(() => {});
   return ok || !!(navigator.clipboard && navigator.clipboard.writeText);
 }
+// Lưu khách vào Google Form (cấu hình formPhieu trong assets/config.js).
+// Trả về true/false; Google không cho trang đọc phản hồi nên chỉ biết được lỗi mất mạng.
+let daLuu = "";
+async function luuKhach() {
+  const F = CAU_HINH.formPhieu || {};
+  if (!F.formId || !F.cot) return false;
+  const so = $("cPhone").value.replace(/\D/g, "");
+  const d = {
+    ten: $("cName").value.trim(),
+    sdt: so.replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3"),   // có dấu cách để Sheet không bỏ số 0 đầu
+    toa: $("name").value.trim(), soPhong: fmt(last.rooms) + " phòng", nhuCau: $("cNeed").value,
+    phieu: summary().split("\n").filter(x => !/^(Khách|Nhu cầu|Tòa):/.test(x)).map(x => x.trim()).join(" | ")
+  };
+  const body = new URLSearchParams();
+  for (const k in F.cot) if (d[k]) body.append(F.cot[k], d[k]);
+  const khoa = body.toString();
+  if (khoa === daLuu) return true;                            // bấm lại cùng một phiếu: không lưu trùng
+  daLuu = khoa;
+  try {
+    await fetch("https://docs.google.com/forms/d/e/" + F.formId + "/formResponse", { method: "POST", mode: "no-cors", keepalive: true, body });
+    return true;
+  } catch (e) { daLuu = ""; return false; }
+}
 $("sendZalo").onclick = e => {
   const err = $("err");
   if (!$("cName").value.trim() || !$("cPhone").value.trim()) { e.preventDefault(); err.textContent = "Vui lòng nhập họ tên và số điện thoại để chuyên viên liên hệ lại."; err.style.display = "block"; $("cName").focus(); return; }
+  const so = $("cPhone").value.replace(/\D/g, "");
+  if (so.length < 9 || so.length > 12) { e.preventDefault(); err.textContent = "Số điện thoại chưa đúng, anh/chị kiểm tra lại."; err.style.display = "block"; $("cPhone").focus(); return; }
   if (!$("consent").checked) { e.preventDefault(); err.textContent = "Vui lòng tick ô đồng ý để gửi phiếu cho chuyên viên."; err.style.display = "block"; $("consent").focus(); return; }
   err.style.display = "none";
   if (!LIEN_HE.zalo.replace(/\D/g, "")) { e.preventDefault(); toast("Chưa cài số Zalo nhận phiếu"); return; }
   const copied = copyText(summary());
-  toast(copied ? "Đã sao chép phiếu. Trong Zalo, dán vào ô chat rồi bấm Gửi." : "Không sao chép được, anh/chị chụp màn hình phiếu để gửi qua Zalo.");
+  const tinZalo = copied ? "Phiếu đã sao chép: trong Zalo, dán vào ô chat rồi bấm Gửi." : "Không sao chép được phiếu, anh/chị chụp màn hình để gửi qua Zalo.";
+  toast(tinZalo);
+  luuKhach().then(ok => toast((ok ? "Đã gửi thông tin cho chuyên viên. " : "") + tinZalo));
   // Không chặn: trình duyệt mở link zalo.me (điện thoại: mở thẳng ứng dụng Zalo)
 };
 // Tên file PDF gợi ý theo tên tòa; ghi ngày lập phiếu trên bản in
